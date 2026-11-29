@@ -26,8 +26,15 @@ const COUNT = Number(opt("--count", 300));
 const CONCURRENCY = Number(opt("--concurrency", 4));
 const TIMEOUT_MS = 25_000;
 
-const list = JSON.parse(fs.readFileSync(path.join(here, "..", "..", "src", "lib", "data", "prebuild-suburbs.json"), "utf8"));
-const slugs = list.slugs.slice(0, COUNT);
+const data = path.join(here, "..", "..", "src", "lib", "data");
+const list = JSON.parse(fs.readFileSync(path.join(data, "prebuild-suburbs.json"), "utf8"));
+// A delivery name ("Browns Plains BC") or hidden row only redirects or 404s,
+// so it is never warmed. Same set as isNonLocalitySlug in
+// src/lib/non-localities.ts, read from the JSON so this stays dependency-free.
+const notPlaces = JSON.parse(fs.readFileSync(path.join(data, "non-localities.json"), "utf8"));
+const NOT_PLACES = new Set([...notPlaces.entries, ...notPlaces.hidden].map((e) => e.slug));
+const isNonLocalitySlug = (slug) => NOT_PLACES.has(slug);
+const slugs = list.slugs.filter((s) => !isNonLocalitySlug(s)).slice(0, COUNT);
 const urls = slugs.flatMap((s) => [`${BASE}/suburbs/${s}`, `${BASE}/suburbs/${s}/rental-market`, `${BASE}/suburbs/${s}/schools`]);
 
 const counts = { status: {}, cache: {} };
