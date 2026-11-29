@@ -201,13 +201,16 @@ describe("the generated list", () => {
 });
 
 describe("redirects", () => {
-  it("two per entry, none to itself, sub-pages kept on a parent suburb", () => {
+  it("two per entry, each taking an optional trailing slash, none to itself, sub-pages kept on a parent suburb", () => {
     const rules = nonLocalityRedirects();
     expect(rules).toHaveLength(NON_LOCALITIES.length * 2);
-    for (const r of rules) expect(r.source).not.toBe(r.destination);
-    expect(rules).toContainEqual({ source: "/suburbs/nerang-dc-qld-4211", destination: "/suburbs/nerang-qld-4211", permanent: true });
-    expect(rules).toContainEqual({ source: "/suburbs/nerang-dc-qld-4211/:path*", destination: "/suburbs/nerang-qld-4211/:path*", permanent: true });
-    expect(rules).toContainEqual({ source: "/suburbs/parliament-house-nsw-2000/:path*", destination: "/postcodes/2000", permanent: true });
+    for (const r of rules) {
+      expect(r.source).not.toBe(r.destination);
+      expect(r.source.endsWith("{/}?"), r.source).toBe(true);
+    }
+    expect(rules).toContainEqual({ source: "/suburbs/nerang-dc-qld-4211{/}?", destination: "/suburbs/nerang-qld-4211", permanent: true });
+    expect(rules).toContainEqual({ source: "/suburbs/nerang-dc-qld-4211/:path*{/}?", destination: "/suburbs/nerang-qld-4211/:path*", permanent: true });
+    expect(rules).toContainEqual({ source: "/suburbs/parliament-house-nsw-2000/:path*{/}?", destination: "/postcodes/2000", permanent: true });
   });
   it("next.config.ts serves exactly those rules, and the total stays well inside the platform limit", async () => {
     const all = await nextConfig.redirects!();
@@ -215,6 +218,13 @@ describe("redirects", () => {
     // retirement (tests/seo/portal-redirects.test.ts); the rest are ours.
     const ours = all.filter((r) => r.source.startsWith("/suburbs/") && !r.source.startsWith("/suburbs/:slug/"));
     expect(ours).toEqual(nonLocalityRedirects());
+    // They come first, then the one trailing-slash strip that stands in for
+    // Next's built-in (skipTrailingSlashRedirect), so the slash forms of the
+    // non-locality addresses are not stripped to the BC address first.
+    expect(all.slice(0, ours.length)).toEqual(ours);
+    expect(all[ours.length]).toEqual({ source: "/:path+/", destination: "/:path+", permanent: true });
+    expect(all.filter((r) => r.source === "/:path+/")).toHaveLength(1);
+    expect(nextConfig.skipTrailingSlashRedirect).toBe(true);
     expect(all.length).toBeLessThan(1000);
   });
 });
@@ -239,6 +249,8 @@ describe("lists that must not carry them", () => {
     has("src/lib/services/postcode-service.ts", "where: LISTED_POSTCODES,");
     has("scripts/sync/slug-matcher.ts", "if (!stateMatchesPostcode(s)) continue;");
     has("scripts/sync/sources/import-suburbs.ts", "!stateMatchesPostcode({ state: row.state, postcode })");
+    has("scripts/sync/sources/nearby-suburbs.ts", "import { isNonLocalitySlug } from");
+    has("scripts/sync/sources/nearby-suburbs.ts", "&& !isNonLocalitySlug(t.slug))");
   });
   it("every cached list that leaves them out carries the list's version in its key", () => {
     // A cached sitemap keeps its old contents for 24 hours unless its key
