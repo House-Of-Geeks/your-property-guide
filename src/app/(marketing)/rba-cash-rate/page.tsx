@@ -143,7 +143,7 @@ export default function RBACashRatePage() {
         description="Track the RBA cash rate history and understand how interest rate changes affect Australian property prices. Updated with each RBA decision."
         url="/rba-cash-rate"
         datePublished="2026-01-01"
-        dateModified="2026-11-10"
+        dateModified="2026-12-04"
       />
 
       {/* Hero: the current rate sits beside the H1 on the first screen. */}
@@ -162,6 +162,9 @@ export default function RBACashRatePage() {
             <p className="mt-5 flex items-start gap-2 border-t border-line pt-5 text-sm text-ink-muted">
               <TrendingUp className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
               Raised to 4.85% on 3 November 2026 (effective 4 November), the fifth rise this year, six votes to three
+            </p>
+            <p className="mt-4 text-base font-semibold text-ink">
+              Next decision: Tuesday 8 December 2026, 2:30pm AEDT
             </p>
             <Link
               href="#november-2026-decision"
@@ -249,6 +252,12 @@ export default function RBACashRatePage() {
             variable home loan rates by 0.25 percentage points from <strong>Friday 13 November 2026</strong>, according
             to reporting on lender responses after the decision.
           </p>
+          <p className="mt-4 text-base text-ink-muted leading-relaxed">
+            <strong>Inflation update:</strong> the ABS reported on 25 November 2026 that the CPI rose{" "}
+            <strong>4.9%</strong> in the year to October (headline), with trimmed mean inflation at{" "}
+            <strong>3.8%</strong>. The next decision is due on <strong>Tuesday 8 December 2026 at 2:30pm AEDT</strong>,
+            with a media conference at 3:30pm AEDT.
+          </p>
           <ul className="mt-6 space-y-2 list-disc pl-5 text-base text-ink-muted marker:text-ink-subtle">
             <li>
               <a
@@ -271,8 +280,30 @@ export default function RBACashRatePage() {
               </a>{" "}
               (updated 5 November 2026)
             </li>
+            <li>
+              <a
+                href="https://www.abs.gov.au/media-centre/media-releases/cpi-rose-49-year-october-2026"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink"
+              >
+                ABS: CPI rose 4.9% in the year to October 2026
+              </a>{" "}
+              (25 November 2026)
+            </li>
+            <li>
+              <a
+                href="https://www.rba.gov.au/coming-up/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink"
+              >
+                RBA: coming up
+              </a>{" "}
+              (decision and media conference times)
+            </li>
           </ul>
-          <p className="mt-8 text-sm text-ink-subtle">Last updated 10 November 2026.</p>
+          <p className="mt-8 text-sm text-ink-subtle">Last updated 4 December 2026.</p>
         </div>
       </Band>
 

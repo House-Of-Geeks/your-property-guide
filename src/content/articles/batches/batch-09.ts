@@ -62,6 +62,14 @@ export const batch9: ArticleCampaignBatch = {
     hook: "In a falling market, recent sales matter more than last year’s peak. With values down six months running and stock building, a seller needs a number from recent sales and marketing that reaches the buyers still active, and a buyer has room to negotiate.",
     cta: "selling-plan",
   },
+  "cotality-november-2026-home-values-fall-eighth-month": {
+    hook: "An eighth monthly fall, thin sales and auction clearance rates below 50% give buyers more room to negotiate. Check recent sales in your city and suburb before you price, offer or sell on a national headline.",
+    cta: "buying-plan",
+  },
+  "no-stamp-duty-1-million-victoria-first-home-buyers": {
+    hook: "A pledge to abolish first home buyer stamp duty up to $1 million is not law and has no start date. Budget on the current Victorian rules, no duty to $600,000 and a reduced amount to $750,000, before you make an offer.",
+    cta: "buying-plan",
+  },
   "cotality-october-2026-housing-downturn-seventh-month": {
     hook: "A seventh monthly fall and faster capital-city declines are real, but they are not the same as every suburb crashing at once. Check your city and suburb before you buy or sell on a headline.",
     cta: "buying-plan",
