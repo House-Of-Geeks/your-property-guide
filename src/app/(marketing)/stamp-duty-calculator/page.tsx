@@ -17,7 +17,7 @@ const FRONTMATTER: CalculatorPageFrontmatter = {
   slug: "stamp-duty-calculator",
   schemaName: "Stamp Duty Calculator Australia",
   schemaDescription: "Calculate stamp duty costs across all Australian states and territories.",
-  updatedAt: "2026-10-20",
+  updatedAt: "2026-12-04",
   persona: "first-home",
 };
 
@@ -105,6 +105,13 @@ export default function StampDutyCalculatorPage() {
               thresholds and worked examples. Figures are for an owner-occupier, rates checked {formatPolicyDate(STAMP_DUTY_VERIFIED_ON)}.
             </p>
             <StampDutyStateLinks />
+            <p className="font-sans text-sm text-ink-muted mt-5">
+              <strong>Victoria, pledge not law:</strong> the Coalition, elected on 28 November 2026, has pledged to
+              abolish stamp duty for first home buyers on properties up to $1 million (currently no duty to $600,000
+              and a concession to $750,000). The pledge has no start date and is not law, so the calculator applies
+              the current rules.{" "}
+              <Link href="/guides/no-stamp-duty-1-million-victoria-first-home-buyers" className="underline underline-offset-2 hover:text-ink">What first home buyers can rely on today</Link>.
+            </p>
           </section>
         </>
       }
