@@ -102,9 +102,12 @@ export interface RedirectRule {
 
 /**
  * Two rules per entry: the profile, and anything under it (sub-pages keep
- * their path on the parent suburb; a postcode page has none). next.config.ts
- * builds the same rules from the same file; tests/seo/non-localities.test.ts
- * holds the two together.
+ * their path on the parent suburb; a postcode page has none). `{/}?` takes an
+ * optional trailing slash, so /suburbs/x-bc-qld-4000/ lands on the parent in
+ * one hop rather than first on /suburbs/x-bc-qld-4000 (next.config.ts sets
+ * skipTrailingSlashRedirect and strips the slash itself after these rules).
+ * next.config.ts builds the same rules from the same file;
+ * tests/seo/non-localities.test.ts holds the two together.
  */
 export function nonLocalityRedirects(
   entries: readonly Pick<NonLocality, "slug" | "parent" | "postcode">[] = NON_LOCALITIES,
@@ -112,8 +115,8 @@ export function nonLocalityRedirects(
   return entries.flatMap((e) => {
     const target = nonLocalityTarget(e);
     return [
-      { source: `/suburbs/${e.slug}`, destination: target, permanent: true as const },
-      { source: `/suburbs/${e.slug}/:path*`, destination: e.parent ? `${target}/:path*` : target, permanent: true as const },
+      { source: `/suburbs/${e.slug}{/}?`, destination: target, permanent: true as const },
+      { source: `/suburbs/${e.slug}/:path*{/}?`, destination: e.parent ? `${target}/:path*` : target, permanent: true as const },
     ];
   });
 }
