@@ -593,6 +593,34 @@ describe("guide funnels: download, call request and Sent 24/7", () => {
   });
 });
 
+describe("guide funnels and the buyer and appraisal campaigns (9 Dec 2026)", () => {
+  const fetchMock = vi.fn();
+  beforeEach(() => {
+    fetchMock.mockReset();
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ success: true, signup_id: "m1", emails: "started" }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubEnv("SENT247_API_KEY", "sk_live_test");
+    vi.stubEnv("SENT247_VENDOR_CAMPAIGN_ID", "camp-vendor");
+    vi.stubEnv("SENT247_APPRAISAL_CAMPAIGN_ID", "camp-appraisal");
+    vi.stubEnv("SENT247_BUYER_CAMPAIGN_ID", "camp-buyer");
+    vi.stubEnv("LEAD_MAGNET_TO_SENT247", "true");
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it("never sends a buying-guide download or call request as a lead, to any campaign", async () => {
+    const buyer = { type: "guide-download" as const, guideType: "buying" as const, firstName: "Bo", email: "bo@example.com", phone: "0412 345 678", suburb: "bondi-nsw-2026", sellingTimeframe: "0-3-months" as const, financeStatus: "cash" as const };
+    await POST(makeRequest(buyer));
+    await POST(makeRequest({ ...buyer, call: true }));
+    expect(fetchMock.mock.calls.some((c) => c[0] === "https://api.sent247.com/api/v1/leads")).toBe(false);
+    const campaigns = fetchMock.mock.calls.map((c) => JSON.parse(c[1].body).campaign_id);
+    expect(campaigns).not.toContain("camp-buyer");
+    expect(campaigns).not.toContain("camp-appraisal");
+  });
+});
+
 describe("rental-appraisal (landlord) leads", () => {
   const landlord = {
     type: "rental-appraisal",

@@ -25,9 +25,12 @@ import {
   addressFromSuburbSlug,
   describeSent247,
   sendSent247Lead,
+  sent247ApiKey,
   sent247BuyerCampaignId,
-  sent247Config,
+  sent247IntroCampaign,
+  SENT247_CAMPAIGN_LABELS,
   type RequestContext,
+  type Sent247Campaign,
   type Sent247Outcome,
 } from "@/lib/sent247";
 import { decideIntroduction, outcomeCopy, type IntroStatus, type ProStatus, type Timeframe } from "./rules";
@@ -84,6 +87,24 @@ export interface IntroResult {
 
 const DUPLICATE_WINDOW_MS = 30 * 60_000;
 const BEST_TIME_LABELS: Record<BestTime, string> = { any: "Any time", morning: "Mornings", afternoon: "Afternoons", evening: "After 5pm" };
+const BUYER_STATUS_LABELS: Record<string, string> = { "not-started": "Not working with a buyer’s agent", comparing: "Comparing buyer’s agents, not signed" };
+
+/**
+ * A buyer's answers as Sent 24/7 custom fields (9 Dec 2026), in place of the
+ * guide funnel's, whose lead score and "selling timeframe" don't fit a buyer.
+ * The timing, buyer type, budget and note travel in the extra fields.
+ */
+function buyerCustomFields(input: IntroRequestInput): Record<string, string> {
+  const fields: Record<string, string | undefined> = {
+    source: input.source,
+    lead_type: "buyer",
+    suburb: input.suburb,
+    state: input.state,
+    property_type: input.propertyType,
+    buyer_status: input.buyerStatus && (BUYER_STATUS_LABELS[input.buyerStatus] ?? input.buyerStatus),
+  };
+  return Object.fromEntries(Object.entries(fields).filter((e): e is [string, string] => !!e[1]));
+}
 
 /** "bondi-nsw-2026" -> "Bondi, NSW 2026". */
 export function suburbLabelFromSlug(slug: string | null | undefined): string | null {
@@ -153,18 +174,23 @@ async function deliver(
   consentText: string,
   attribution: LeadAttribution,
   ctx: RequestContext,
-): Promise<{ status: IntroStatus; reason: string; delivery: string; outcome: Sent247Outcome | null }> {
-  const cfg = sent247Config();
-  const campaignId = service === "selling-agent" ? cfg?.vendorCampaignId : sent247BuyerCampaignId();
-  if (!cfg || !campaignId) {
+): Promise<{ status: IntroStatus; reason: string; delivery: string; outcome: Sent247Outcome | null; campaign: Sent247Campaign | null }> {
+  // Each service needs its own campaign: Vendor Leads (or Appraisal Leads for
+  // an /appraisal request, once SENT247_APPRAISAL_CAMPAIGN_ID is set), or
+  // Buyer Leads (SENT247_BUYER_CAMPAIGN_ID, unset until it has buyer's agents).
+  const apiKey = sent247ApiKey();
+  const campaign = sent247IntroCampaign(service, input.source);
+  if (!apiKey || !campaign) {
     return {
       status: "held",
       reason: "partner delivery not switched on: team to introduce by hand",
       delivery: describeSent247({ kind: "off" }),
       outcome: null,
+      campaign: null,
     };
   }
-  const outcome = await sendSent247Lead(cfg.apiKey, {
+  const label = SENT247_CAMPAIGN_LABELS[campaign.name];
+  const outcome = await sendSent247Lead(apiKey, {
     lead: {
       type: "introduction-request",
       firstName: input.firstName,
@@ -178,11 +204,13 @@ async function deliver(
       agentStatus: service === "selling-agent" ? input.sellerStatus : undefined,
       guideType: service === "buyers-agent" ? "buying" : "selling",
     },
-    campaignId,
+    campaignId: campaign.id,
     referenceId: leadId,
     consentText,
     attribution,
     ctx,
+    // Sellers keep the guide funnel's fields, as before.
+    customFields: service === "buyers-agent" ? buyerCustomFields(input) : undefined,
     extraFields: {
       service,
       preferred_contact: input.preferredContact,
@@ -195,11 +223,13 @@ async function deliver(
       ...(input.notes?.trim() ? { notes: input.notes.trim().slice(0, 500) } : {}),
     },
   });
-  if (outcome.kind === "accepted") return { status: "sent", reason: "accepted by the partner channel", delivery: describeSent247(outcome), outcome };
+  // The team email names the campaign, so they know where to look in Sent 24/7.
+  const delivery = `${label}: ${describeSent247(outcome)}`;
+  if (outcome.kind === "accepted") return { status: "sent", reason: "accepted by the partner channel", delivery, outcome, campaign: campaign.name };
   if (outcome.kind === "rejected") {
-    return { status: "held", reason: `partner channel declined it (${outcome.reason}): team to review`, delivery: describeSent247(outcome), outcome };
+    return { status: "held", reason: `partner channel declined it (${outcome.reason}): team to review`, delivery, outcome, campaign: campaign.name };
   }
-  return { status: "held", reason: "delivery failed: team to forward by hand", delivery: describeSent247(outcome), outcome };
+  return { status: "held", reason: "delivery failed: team to forward by hand", delivery, outcome, campaign: campaign.name };
 }
 
 /** Prisma's unique-constraint error: a simultaneous double submit lost the race on requestKey. */
@@ -254,6 +284,7 @@ async function createIntroductions(
       timeframe: input.timeframe ?? null,
       proStatus: proStatus ?? null,
       introConsent: consent,
+      buyerCampaignOn: sent247BuyerCampaignId() !== null && sent247ApiKey() !== null,
     });
 
     const row = await db.lead.create({
@@ -309,7 +340,7 @@ async function createIntroductions(
           leadId: row.id,
           type: d.status === "sent" ? "delivered" : d.outcome?.kind === "failed" ? "delivery-failed" : "held",
           actor: "system",
-          detail: { channel: "sent247", outcome: d.outcome ? JSON.parse(JSON.stringify(d.outcome)) : { kind: "off" }, reason: d.reason },
+          detail: { channel: "sent247", campaign: d.campaign, outcome: d.outcome ? JSON.parse(JSON.stringify(d.outcome)) : { kind: "off" }, reason: d.reason },
         },
       });
     } else {

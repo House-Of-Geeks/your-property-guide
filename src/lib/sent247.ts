@@ -31,6 +31,17 @@ import { GUIDE_BOOKS } from "@/lib/guide-books";
 // SENT247_VENDOR_CAMPAIGN_ID. Only leads YPG may sell are ever posted as
 // leads (sent247HoldReason): in Sent 24/7 a campaign with no buyers linked
 // offers its leads to every active buyer in the tenant.
+//
+// Two more campaigns (9 Dec 2026), each switched on by its own variable,
+// for introductions (/api/introductions, src/lib/introductions/server.ts):
+//   SENT247_APPRAISAL_CAMPAIGN_ID  selling-agent introductions made on the
+//     /appraisal page (APPRAISAL_SOURCES). While unset they go to the vendor
+//     campaign, as every selling-agent introduction did before.
+//   SENT247_BUYER_CAMPAIGN_ID      buyer's agent introductions (ticked "one
+//     participating buyer's agent"). While unset nothing is sent: the team
+//     reviews each one.
+// Set either only once that campaign has its own buyers linked, for the
+// reason above.
 
 // SENT247_BASE_URL overrides the host for staging checks against a mock
 // intake (never set in production).
@@ -59,16 +70,67 @@ export function leadMagnetDeliveryEnabled(): boolean {
   return process.env.LEAD_MAGNET_TO_SENT247 === "true" && sent247Config() !== null;
 }
 
+/** The YPG seller key, or null. */
+export function sent247ApiKey(): string | null {
+  return process.env.SENT247_API_KEY?.trim() || null;
+}
+
 /**
- * The buyer's agent campaign, when one exists (SENT247_BUYER_CAMPAIGN_ID).
- * Until it does, buyer's agent introductions are reviewed by the team.
+ * The Buyer Leads campaign (SENT247_BUYER_CAMPAIGN_ID), or null. While it is
+ * unset, buyer's agent introductions are reviewed by the team and nothing is
+ * posted (decideIntroduction).
  */
 export function sent247BuyerCampaignId(): string | null {
   return process.env.SENT247_BUYER_CAMPAIGN_ID?.trim() || null;
 }
 
+/**
+ * The Appraisal Leads campaign (SENT247_APPRAISAL_CAMPAIGN_ID), or null.
+ * While it is unset, /appraisal introductions go to the vendor campaign.
+ */
+export function sent247AppraisalCampaignId(): string | null {
+  return process.env.SENT247_APPRAISAL_CAMPAIGN_ID?.trim() || null;
+}
+
+/**
+ * Introduction sources (IntroductionForm's `source`) whose selling-agent
+ * requests are appraisal requests: the /appraisal page. Other placements of
+ * the same form (/property-valuation, the suburb-page and value-range
+ * appraisal boxes, /find-an-expert, /get-help) stay vendor leads until
+ * they're added here.
+ */
+export const APPRAISAL_SOURCES: ReadonlySet<string> = new Set(["appraisal"]);
+
+export type Sent247Campaign = "vendor" | "appraisal" | "buyer";
+
+export const SENT247_CAMPAIGN_LABELS: Record<Sent247Campaign, string> = {
+  vendor: "Vendor Leads",
+  appraisal: "Appraisal Leads",
+  buyer: "Buyer Leads",
+};
+
+/**
+ * The campaign an introduction goes to, or null when it isn't switched on.
+ * A buyer's agent needs the Buyer Leads campaign (no fallback). A selling
+ * agent from an appraisal source goes to Appraisal Leads when that is set,
+ * otherwise, like every other selling-agent request, to Vendor Leads.
+ */
+export function sent247IntroCampaign(
+  service: "selling-agent" | "buyers-agent",
+  source?: string | null,
+): { name: Sent247Campaign; id: string } | null {
+  if (service === "buyers-agent") {
+    const id = sent247BuyerCampaignId();
+    return id ? { name: "buyer", id } : null;
+  }
+  const appraisalId = source && APPRAISAL_SOURCES.has(source) ? sent247AppraisalCampaignId() : null;
+  if (appraisalId) return { name: "appraisal", id: appraisalId };
+  const vendorId = process.env.SENT247_VENDOR_CAMPAIGN_ID?.trim();
+  return vendorId ? { name: "vendor", id: vendorId } : null;
+}
+
 export function sent247Config(): { apiKey: string; vendorCampaignId: string } | null {
-  const apiKey = process.env.SENT247_API_KEY?.trim();
+  const apiKey = sent247ApiKey();
   const vendorCampaignId = process.env.SENT247_VENDOR_CAMPAIGN_ID?.trim();
   return apiKey && vendorCampaignId ? { apiKey, vendorCampaignId } : null;
 }
@@ -185,6 +247,12 @@ export interface Sent247LeadInput {
   ctx: RequestContext;
   /** ?c= from a Sent 24/7 email link: credits that email with the lead. */
   resumeClickId?: string;
+  /**
+   * The lead's answers as custom fields, in place of the guide funnel's
+   * (guideCustomFields, the default), whose score and selling timeframe mean
+   * nothing on a buyer.
+   */
+  customFields?: Record<string, string>;
   /** Extra custom fields (an introduction request's service, preferred contact, timing). */
   extraFields?: Record<string, string>;
 }
@@ -201,7 +269,7 @@ export function buildSent247LeadBody(i: Sent247LeadInput) {
       phone: toE164AU(i.lead.phone),
       address: addressFromSuburbSlug(i.lead.suburb),
     },
-    custom_fields: { ...guideCustomFields(i.lead), ...(i.extraFields ?? {}), reference_id: i.referenceId },
+    custom_fields: { ...(i.customFields ?? guideCustomFields(i.lead)), ...(i.extraFields ?? {}), reference_id: i.referenceId },
     attribution: sent247Attribution(i.attribution, i.ctx),
     consent: {
       tcpa_consent: true,

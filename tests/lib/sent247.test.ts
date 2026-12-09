@@ -6,7 +6,10 @@ import {
   describeSent247,
   guideCustomFields,
   leadMagnetDeliveryEnabled,
+  sent247AppraisalCampaignId,
+  sent247BuyerCampaignId,
   sent247HoldReason,
+  sent247IntroCampaign,
   toE164AU,
 } from "@/lib/sent247";
 import { AGENT_CALL_CONSENT, SELLING_EMAIL_CONSENT, guideCallKind } from "@/lib/guide-consent";
@@ -144,5 +147,78 @@ describe("describeSent247", () => {
     expect(describeSent247({ kind: "failed", reason: "HTTP 500" })).toMatch(/^FAILED, not delivered: HTTP 500/);
     expect(describeSent247({ kind: "accepted", leadId: "s1", status: "pending" })).toBe("Accepted (pending), lead s1");
     expect(describeSent247({ kind: "off" })).toMatch(/not configured/);
+  });
+});
+
+describe("sent247IntroCampaign: which campaign an introduction goes to", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const vendorOnly = () => {
+    vi.stubEnv("SENT247_VENDOR_CAMPAIGN_ID", "camp-vendor");
+    vi.stubEnv("SENT247_APPRAISAL_CAMPAIGN_ID", "");
+    vi.stubEnv("SENT247_BUYER_CAMPAIGN_ID", "");
+  };
+
+  it("today (only the vendor campaign set): every selling agent to Vendor Leads, /appraisal included, and no buyer's agent", () => {
+    vendorOnly();
+    expect(sent247IntroCampaign("selling-agent", "appraisal")).toEqual({ name: "vendor", id: "camp-vendor" });
+    expect(sent247IntroCampaign("selling-agent", "find-an-expert")).toEqual({ name: "vendor", id: "camp-vendor" });
+    expect(sent247IntroCampaign("buyers-agent", "find-an-expert")).toBeNull();
+  });
+
+  it("with Appraisal Leads set, sends only /appraisal requests there", () => {
+    vendorOnly();
+    vi.stubEnv("SENT247_APPRAISAL_CAMPAIGN_ID", "camp-appraisal");
+    expect(sent247IntroCampaign("selling-agent", "appraisal")).toEqual({ name: "appraisal", id: "camp-appraisal" });
+    for (const source of ["property-valuation", "suburb-page-bondi-nsw-2026-appraisal", "find-an-expert", "get-help", undefined]) {
+      expect(sent247IntroCampaign("selling-agent", source)).toEqual({ name: "vendor", id: "camp-vendor" });
+    }
+    // An /appraisal request never goes to the buyer campaign, nor a buyer to Appraisal Leads.
+    expect(sent247IntroCampaign("buyers-agent", "appraisal")).toBeNull();
+  });
+
+  it("with Buyer Leads set, sends buyer's agents there and nowhere else", () => {
+    vendorOnly();
+    vi.stubEnv("SENT247_BUYER_CAMPAIGN_ID", "camp-buyer");
+    expect(sent247IntroCampaign("buyers-agent", "find-an-expert")).toEqual({ name: "buyer", id: "camp-buyer" });
+    expect(sent247IntroCampaign("selling-agent", "find-an-expert")).toEqual({ name: "vendor", id: "camp-vendor" });
+  });
+
+  it("each campaign stands alone: Appraisal or Buyer Leads work without the vendor campaign", () => {
+    vi.stubEnv("SENT247_VENDOR_CAMPAIGN_ID", "");
+    vi.stubEnv("SENT247_APPRAISAL_CAMPAIGN_ID", "camp-appraisal");
+    vi.stubEnv("SENT247_BUYER_CAMPAIGN_ID", "camp-buyer");
+    expect(sent247IntroCampaign("selling-agent", "appraisal")?.name).toBe("appraisal");
+    expect(sent247IntroCampaign("buyers-agent")?.name).toBe("buyer");
+    expect(sent247IntroCampaign("selling-agent", "get-help")).toBeNull();
+  });
+});
+
+describe("buildSent247LeadBody customFields", () => {
+  it("replaces the guide funnel's fields, keeping the extras and the reference", () => {
+    const body = buildSent247LeadBody({
+      lead: { ...seller, type: "introduction-request", guideType: "buying" },
+      campaignId: "c",
+      referenceId: "lead_5",
+      consentText: "x",
+      attribution: null,
+      ctx: {},
+      customFields: { lead_type: "buyer", suburb: "bondi-nsw-2026" },
+      extraFields: { service: "buyers-agent" },
+    });
+    expect(body.custom_fields).toEqual({ lead_type: "buyer", suburb: "bondi-nsw-2026", service: "buyers-agent", reference_id: "lead_5" });
+  });
+});
+
+describe("campaign switches", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it("are off while their variable is unset or blank", () => {
+    vi.stubEnv("SENT247_APPRAISAL_CAMPAIGN_ID", "");
+    vi.stubEnv("SENT247_BUYER_CAMPAIGN_ID", "  ");
+    expect(sent247AppraisalCampaignId()).toBeNull();
+    expect(sent247BuyerCampaignId()).toBeNull();
+    vi.stubEnv("SENT247_APPRAISAL_CAMPAIGN_ID", " f45d8a37-3344-45d0-92bb-474bc20ef54d ");
+    vi.stubEnv("SENT247_BUYER_CAMPAIGN_ID", "c568134e-ffce-4814-adec-b167206d0bb4");
+    expect(sent247AppraisalCampaignId()).toBe("f45d8a37-3344-45d0-92bb-474bc20ef54d");
+    expect(sent247BuyerCampaignId()).toBe("c568134e-ffce-4814-adec-b167206d0bb4");
   });
 });
