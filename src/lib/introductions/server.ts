@@ -176,7 +176,7 @@ async function deliver(
   ctx: RequestContext,
 ): Promise<{ status: IntroStatus; reason: string; delivery: string; outcome: Sent247Outcome | null; campaign: Sent247Campaign | null }> {
   // Each service needs its own campaign: Vendor Leads (or Appraisal Leads for
-  // an /appraisal or /property-valuation request, once
+  // an /appraisal, /property-valuation or suburb-page appraisal request, once
   // SENT247_APPRAISAL_CAMPAIGN_ID is set), or
   // Buyer Leads (SENT247_BUYER_CAMPAIGN_ID, unset until it has buyer's agents).
   const apiKey = sent247ApiKey();

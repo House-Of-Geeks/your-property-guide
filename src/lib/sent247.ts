@@ -35,9 +35,9 @@ import { GUIDE_BOOKS } from "@/lib/guide-books";
 // Two more campaigns (9 Dec 2026), each switched on by its own variable,
 // for introductions (/api/introductions, src/lib/introductions/server.ts):
 //   SENT247_APPRAISAL_CAMPAIGN_ID  selling-agent introductions made on the
-//     /appraisal and /property-valuation pages (APPRAISAL_SOURCES). While
-//     unset they go to the vendor
-//     campaign, as every selling-agent introduction did before.
+//     /appraisal and /property-valuation pages and the suburb-page appraisal
+//     box (isAppraisalSource). While unset they go to the vendor campaign,
+//     as every selling-agent introduction did before.
 //   SENT247_BUYER_CAMPAIGN_ID      buyer's agent introductions (ticked "one
 //     participating buyer's agent"). While unset nothing is sent: the team
 //     reviews each one.
@@ -87,8 +87,8 @@ export function sent247BuyerCampaignId(): string | null {
 
 /**
  * The Appraisal Leads campaign (SENT247_APPRAISAL_CAMPAIGN_ID), or null.
- * While it is unset, /appraisal and /property-valuation introductions go to
- * the vendor campaign.
+ * While it is unset, appraisal introductions (isAppraisalSource) go to the
+ * vendor campaign.
  */
 export function sent247AppraisalCampaignId(): string | null {
   return process.env.SENT247_APPRAISAL_CAMPAIGN_ID?.trim() || null;
@@ -98,11 +98,27 @@ export function sent247AppraisalCampaignId(): string | null {
  * Introduction sources (IntroductionForm's `source`) whose selling-agent
  * requests are appraisal requests: the /appraisal and /property-valuation
  * pages (both ask for the selling-agent permission, "one local agent").
- * Other placements of the same form (the suburb-page and value-range
- * appraisal boxes, /find-an-expert, /get-help) stay vendor leads until
- * they're added here.
+ * The suburb-page appraisal box is matched by SUBURB_PAGE_APPRAISAL_SOURCE.
+ * Other placements of the same form (the home value guide, value range and
+ * bridging calculator boxes, /find-an-expert, /get-help) stay vendor leads
+ * until they're added.
  */
 export const APPRAISAL_SOURCES: ReadonlySet<string> = new Set(["appraisal", "property-valuation"]);
+
+/**
+ * The appraisal box on /suburbs/[slug] (SuburbAppraisalCTA's default
+ * source, `suburb-page-<slug>-appraisal`). The landlord form's
+ * `suburb-page-<slug>-rental-appraisal` is excluded in isAppraisalSource; it
+ * posts to /api/leads, never here, but must not match if it ever did.
+ */
+const SUBURB_PAGE_APPRAISAL_SOURCE = /^suburb-page-[a-z0-9-]+-appraisal$/;
+
+/** True for a source whose selling-agent introductions are appraisal requests. */
+export function isAppraisalSource(source?: string | null): boolean {
+  if (!source) return false;
+  if (APPRAISAL_SOURCES.has(source)) return true;
+  return SUBURB_PAGE_APPRAISAL_SOURCE.test(source) && !source.endsWith("-rental-appraisal");
+}
 
 export type Sent247Campaign = "vendor" | "appraisal" | "buyer";
 
@@ -126,7 +142,7 @@ export function sent247IntroCampaign(
     const id = sent247BuyerCampaignId();
     return id ? { name: "buyer", id } : null;
   }
-  const appraisalId = source && APPRAISAL_SOURCES.has(source) ? sent247AppraisalCampaignId() : null;
+  const appraisalId = isAppraisalSource(source) ? sent247AppraisalCampaignId() : null;
   if (appraisalId) return { name: "appraisal", id: appraisalId };
   const vendorId = process.env.SENT247_VENDOR_CAMPAIGN_ID?.trim();
   return vendorId ? { name: "vendor", id: vendorId } : null;
