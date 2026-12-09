@@ -143,7 +143,7 @@ describe("POST /api/introductions", () => {
     expect(teamMail().subject).toMatch(/^\[ACTION\]/);
   });
 
-  describe("/appraisal and /property-valuation requests and the Appraisal Leads campaign (9 Dec 2026)", () => {
+  describe("appraisal requests (/appraisal, /property-valuation, suburb pages) and the Appraisal Leads campaign (9 Dec 2026)", () => {
     const appraisal = { ...seller, source: "appraisal" };
     const campaigns = () => fetchMock.mock.calls.map((c) => JSON.parse(c[1].body).campaign_id);
 
@@ -167,8 +167,22 @@ describe("POST /api/introductions", () => {
       expect(m.eventCreate.mock.calls.map((c) => c[0].data).find((d) => d.type === "delivered").detail.campaign).toBe("appraisal");
 
       await POST(req({ ...seller, source: "find-an-expert", requestKey: "key-fae-12345" }));
-      await POST(req({ ...seller, source: "suburb-page-burpengary-qld-4505-appraisal", requestKey: "key-sub-123456" }));
+      await POST(req({ ...seller, source: "home-value-guide-burpengary-qld-4505", requestKey: "key-hvg-123456" }));
       expect(campaigns()).toEqual(["camp_appraisal", "camp_vendor", "camp_vendor"]);
+    });
+
+    it("send the suburb-page appraisal box to Appraisal Leads once it is set, and to Vendor Leads before", async () => {
+      const box = { ...seller, source: "suburb-page-burpengary-qld-4505-appraisal" };
+      await POST(req(box));
+      vi.stubEnv("SENT247_APPRAISAL_CAMPAIGN_ID", "camp_appraisal");
+      await POST(req({ ...box, requestKey: "key-sub-123456" }));
+      expect(campaigns()).toEqual(["camp_vendor", "camp_appraisal"]);
+      const posted = JSON.parse(fetchMock.mock.calls[1][1].body);
+      expect(posted.consent.consent_text).toBe(SERVICES["selling-agent"].permission);
+      expect(posted.custom_fields).toMatchObject({ source: "suburb-page-burpengary-qld-4505-appraisal", service: "selling-agent" });
+      expect((await (await POST(req({ ...box, requestKey: "key-sub-listed1", sellerStatus: "already-listed" }))).json()).items[0].status).toBe("not-introduced");
+      expect((await (await POST(req({ ...box, requestKey: "key-sub-cold123", timeframe: "6-12-months" }))).json()).items[0].status).toBe("held");
+      expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
     it("send /property-valuation requests to Appraisal Leads once it is set, and to Vendor Leads before", async () => {

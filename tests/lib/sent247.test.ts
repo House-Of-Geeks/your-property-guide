@@ -10,6 +10,7 @@ import {
   sent247BuyerCampaignId,
   sent247HoldReason,
   sent247IntroCampaign,
+  isAppraisalSource,
   toE164AU,
 } from "@/lib/sent247";
 import { AGENT_CALL_CONSENT, SELLING_EMAIL_CONSENT, guideCallKind } from "@/lib/guide-consent";
@@ -166,17 +167,38 @@ describe("sent247IntroCampaign: which campaign an introduction goes to", () => {
     expect(sent247IntroCampaign("buyers-agent", "find-an-expert")).toBeNull();
   });
 
-  it("with Appraisal Leads set, sends only /appraisal and /property-valuation requests there", () => {
+  it("with Appraisal Leads set, sends only /appraisal, /property-valuation and suburb-page appraisal requests there", () => {
     vendorOnly();
     vi.stubEnv("SENT247_APPRAISAL_CAMPAIGN_ID", "camp-appraisal");
-    expect(sent247IntroCampaign("selling-agent", "appraisal")).toEqual({ name: "appraisal", id: "camp-appraisal" });
-    expect(sent247IntroCampaign("selling-agent", "property-valuation")).toEqual({ name: "appraisal", id: "camp-appraisal" });
-    for (const source of ["suburb-page-bondi-nsw-2026-appraisal", "find-an-expert", "get-help", undefined]) {
+    for (const source of ["appraisal", "property-valuation", "suburb-page-bondi-nsw-2026-appraisal"]) {
+      expect(sent247IntroCampaign("selling-agent", source)).toEqual({ name: "appraisal", id: "camp-appraisal" });
+    }
+    for (const source of [
+      "suburb-page-bondi-nsw-2026-rental-appraisal",
+      "suburb-page-bondi-nsw-2026",
+      "home-value-guide-bondi-nsw-2026",
+      "bridging-calculator-bondi-nsw-2026",
+      "find-an-expert",
+      "get-help",
+      undefined,
+    ]) {
       expect(sent247IntroCampaign("selling-agent", source)).toEqual({ name: "vendor", id: "camp-vendor" });
     }
     // An /appraisal request never goes to the buyer campaign, nor a buyer to Appraisal Leads.
     expect(sent247IntroCampaign("buyers-agent", "appraisal")).toBeNull();
     expect(sent247IntroCampaign("buyers-agent", "property-valuation")).toBeNull();
+    expect(sent247IntroCampaign("buyers-agent", "suburb-page-bondi-nsw-2026-appraisal")).toBeNull();
+  });
+
+  it("isAppraisalSource: the suburb-page box by pattern, never the landlord form", () => {
+    expect(isAppraisalSource("suburb-page-burpengary-qld-4505-appraisal")).toBe(true);
+    expect(isAppraisalSource("suburb-page-st-kilda-east-vic-3183-appraisal")).toBe(true);
+    expect(isAppraisalSource("suburb-page-burpengary-qld-4505-rental-appraisal")).toBe(false);
+    expect(isAppraisalSource("suburb-page--appraisal")).toBe(false);
+    expect(isAppraisalSource("x-suburb-page-bondi-appraisal")).toBe(false);
+    expect(isAppraisalSource("suburb-page-bondi-appraisal-extra")).toBe(false);
+    expect(isAppraisalSource("")).toBe(false);
+    expect(isAppraisalSource(null)).toBe(false);
   });
 
   it("with Buyer Leads set, sends buyer's agents there and nowhere else", () => {
