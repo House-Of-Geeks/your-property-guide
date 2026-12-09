@@ -161,19 +161,22 @@ describe("sent247IntroCampaign: which campaign an introduction goes to", () => {
   it("today (only the vendor campaign set): every selling agent to Vendor Leads, /appraisal included, and no buyer's agent", () => {
     vendorOnly();
     expect(sent247IntroCampaign("selling-agent", "appraisal")).toEqual({ name: "vendor", id: "camp-vendor" });
+    expect(sent247IntroCampaign("selling-agent", "property-valuation")).toEqual({ name: "vendor", id: "camp-vendor" });
     expect(sent247IntroCampaign("selling-agent", "find-an-expert")).toEqual({ name: "vendor", id: "camp-vendor" });
     expect(sent247IntroCampaign("buyers-agent", "find-an-expert")).toBeNull();
   });
 
-  it("with Appraisal Leads set, sends only /appraisal requests there", () => {
+  it("with Appraisal Leads set, sends only /appraisal and /property-valuation requests there", () => {
     vendorOnly();
     vi.stubEnv("SENT247_APPRAISAL_CAMPAIGN_ID", "camp-appraisal");
     expect(sent247IntroCampaign("selling-agent", "appraisal")).toEqual({ name: "appraisal", id: "camp-appraisal" });
-    for (const source of ["property-valuation", "suburb-page-bondi-nsw-2026-appraisal", "find-an-expert", "get-help", undefined]) {
+    expect(sent247IntroCampaign("selling-agent", "property-valuation")).toEqual({ name: "appraisal", id: "camp-appraisal" });
+    for (const source of ["suburb-page-bondi-nsw-2026-appraisal", "find-an-expert", "get-help", undefined]) {
       expect(sent247IntroCampaign("selling-agent", source)).toEqual({ name: "vendor", id: "camp-vendor" });
     }
     // An /appraisal request never goes to the buyer campaign, nor a buyer to Appraisal Leads.
     expect(sent247IntroCampaign("buyers-agent", "appraisal")).toBeNull();
+    expect(sent247IntroCampaign("buyers-agent", "property-valuation")).toBeNull();
   });
 
   it("with Buyer Leads set, sends buyer's agents there and nowhere else", () => {

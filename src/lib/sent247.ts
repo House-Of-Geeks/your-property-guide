@@ -35,7 +35,8 @@ import { GUIDE_BOOKS } from "@/lib/guide-books";
 // Two more campaigns (9 Dec 2026), each switched on by its own variable,
 // for introductions (/api/introductions, src/lib/introductions/server.ts):
 //   SENT247_APPRAISAL_CAMPAIGN_ID  selling-agent introductions made on the
-//     /appraisal page (APPRAISAL_SOURCES). While unset they go to the vendor
+//     /appraisal and /property-valuation pages (APPRAISAL_SOURCES). While
+//     unset they go to the vendor
 //     campaign, as every selling-agent introduction did before.
 //   SENT247_BUYER_CAMPAIGN_ID      buyer's agent introductions (ticked "one
 //     participating buyer's agent"). While unset nothing is sent: the team
@@ -86,7 +87,8 @@ export function sent247BuyerCampaignId(): string | null {
 
 /**
  * The Appraisal Leads campaign (SENT247_APPRAISAL_CAMPAIGN_ID), or null.
- * While it is unset, /appraisal introductions go to the vendor campaign.
+ * While it is unset, /appraisal and /property-valuation introductions go to
+ * the vendor campaign.
  */
 export function sent247AppraisalCampaignId(): string | null {
   return process.env.SENT247_APPRAISAL_CAMPAIGN_ID?.trim() || null;
@@ -94,12 +96,13 @@ export function sent247AppraisalCampaignId(): string | null {
 
 /**
  * Introduction sources (IntroductionForm's `source`) whose selling-agent
- * requests are appraisal requests: the /appraisal page. Other placements of
- * the same form (/property-valuation, the suburb-page and value-range
+ * requests are appraisal requests: the /appraisal and /property-valuation
+ * pages (both ask for the selling-agent permission, "one local agent").
+ * Other placements of the same form (the suburb-page and value-range
  * appraisal boxes, /find-an-expert, /get-help) stay vendor leads until
  * they're added here.
  */
-export const APPRAISAL_SOURCES: ReadonlySet<string> = new Set(["appraisal"]);
+export const APPRAISAL_SOURCES: ReadonlySet<string> = new Set(["appraisal", "property-valuation"]);
 
 export type Sent247Campaign = "vendor" | "appraisal" | "buyer";
 
