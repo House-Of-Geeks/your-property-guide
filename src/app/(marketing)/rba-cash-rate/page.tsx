@@ -38,6 +38,7 @@ interface RateEntry {
 }
 
 const rateHistory: RateEntry[] = [
+  { date: "2026-12-08", rate: 4.85, change: 0,     note: "Hold" },
   { date: "2026-11-03", rate: 4.85, change: 0.25,  note: "Hike" },
   { date: "2026-09-29", rate: 4.60, change: 0.25,  note: "Hike" },
   { date: "2026-08-11", rate: 4.35, change: 0,     note: "Hold" },
@@ -82,7 +83,16 @@ const rateHistory: RateEntry[] = [
   { date: "2020-03-03", rate: 0.50, change: -0.25, note: "Emergency Cut" },
 ];
 
-const upcomingMeetings2026 = [{ dates: "7 and 8 December", decision: "Dec 8" }];
+const meetings2027 = [
+  { dates: "8 and 9 February", decision: "9 February", smp: true },
+  { dates: "22 and 23 March", decision: "23 March", smp: false },
+  { dates: "3 and 4 May", decision: "4 May", smp: true },
+  { dates: "21 and 22 June", decision: "22 June", smp: false },
+  { dates: "9 and 10 August", decision: "10 August", smp: true },
+  { dates: "27 and 28 September", decision: "28 September", smp: false },
+  { dates: "1 and 2 November", decision: "2 November", smp: true },
+  { dates: "13 and 14 December", decision: "14 December", smp: false },
+];
 
 function formatRateDate(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString("en-AU", {
@@ -143,7 +153,7 @@ export default function RBACashRatePage() {
         description="Track the RBA cash rate history and understand how interest rate changes affect Australian property prices. Updated with each RBA decision."
         url="/rba-cash-rate"
         datePublished="2026-01-01"
-        dateModified="2026-12-04"
+        dateModified="2026-12-14"
       />
 
       {/* Hero: the current rate sits beside the H1 on the first screen. */}
@@ -160,17 +170,17 @@ export default function RBACashRatePage() {
               As of {formatRateDate(currentRate.date)}, {currentRate.note}
             </p>
             <p className="mt-5 flex items-start gap-2 border-t border-line pt-5 text-sm text-ink-muted">
-              <TrendingUp className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-              Raised to 4.85% on 3 November 2026 (effective 4 November), the fifth rise this year, six votes to three
+              <Minus className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+              Held at 4.85% on 8 December 2026, a unanimous decision at the final meeting of 2026
             </p>
             <p className="mt-4 text-base font-semibold text-ink">
-              Next decision: Tuesday 8 December 2026, 2:30pm AEDT
+              Next decision: Tuesday 9 February 2027, 2:30pm AEDT
             </p>
             <Link
-              href="#november-2026-decision"
+              href="#december-2026-decision"
               className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink"
             >
-              Read the November 2026 decision summary
+              Read the December 2026 decision summary
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
@@ -238,6 +248,47 @@ export default function RBACashRatePage() {
       </Band>
 
       <Band tone="quiet" spacing="compact">
+        <div className="max-w-3xl" id="december-2026-decision">
+          <SectionHeading size="md" title="December 2026 decision summary" />
+          <p className="mt-6 text-base text-ink-muted leading-relaxed">
+            On <strong>8 December 2026</strong>, the Reserve Bank left the cash rate target unchanged at{" "}
+            <strong>4.85%</strong>, in a unanimous decision at its final meeting of 2026. The Board said inflation
+            remains elevated and broadly based, and that it is expected to stay above 3% for most of 2027 before
+            returning to the top of the 2 to 3% target band in late 2027. It noted that the unemployment rate has risen a
+            bit more than expected and is projected to rise further, and that the housing market and related activity
+            have weakened significantly.
+          </p>
+          <p className="mt-4 text-base text-ink-muted leading-relaxed">
+            The minutes of the December meeting are due on <strong>Tuesday 22 December 2026 at 11:30am AEDT</strong>. The
+            next decision is due on <strong>Tuesday 9 February 2027 at 2:30pm AEDT</strong>, alongside the February 2027
+            Statement on Monetary Policy, with a media conference at 3:30pm AEDT.
+          </p>
+          <ul className="mt-6 space-y-2 list-disc pl-5 text-base text-ink-muted marker:text-ink-subtle">
+            <li>
+              <a
+                href="https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink"
+              >
+                RBA media release, 8 December 2026
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.rba.gov.au/schedules-events/calendar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink"
+              >
+                RBA calendar: minutes, meeting dates and decision times
+              </a>
+            </li>
+          </ul>
+        </div>
+      </Band>
+
+      <Band tone="quiet" spacing="compact">
         <div className="max-w-3xl" id="november-2026-decision">
           <SectionHeading size="md" title="November 2026 decision summary" />
           <p className="mt-6 text-base text-ink-muted leading-relaxed">
@@ -255,8 +306,7 @@ export default function RBACashRatePage() {
           <p className="mt-4 text-base text-ink-muted leading-relaxed">
             <strong>Inflation update:</strong> the ABS reported on 25 November 2026 that the CPI rose{" "}
             <strong>4.9%</strong> in the year to October (headline), with trimmed mean inflation at{" "}
-            <strong>3.8%</strong>. The next decision is due on <strong>Tuesday 8 December 2026 at 2:30pm AEDT</strong>,
-            with a media conference at 3:30pm AEDT.
+            <strong>3.8%</strong>. The Board held the cash rate at 4.85% at its next meeting, on 8 December 2026.
           </p>
           <ul className="mt-6 space-y-2 list-disc pl-5 text-base text-ink-muted marker:text-ink-subtle">
             <li>
@@ -303,7 +353,7 @@ export default function RBACashRatePage() {
               (decision and media conference times)
             </li>
           </ul>
-          <p className="mt-8 text-sm text-ink-subtle">Last updated 4 December 2026.</p>
+          <p className="mt-8 text-sm text-ink-subtle">Last updated 14 December 2026.</p>
         </div>
       </Band>
 
@@ -347,7 +397,7 @@ export default function RBACashRatePage() {
         <p className="mt-12 max-w-3xl border-t border-line pt-6 text-base text-ink-muted leading-relaxed">
           The transmission from the cash rate to mortgage rates is not instantaneous. Banks set
           their own variable and fixed rates, and some lenders pass on cuts faster than others.
-          The full impact on property markets typically takes 6–18 months to flow through, as
+          The full impact on property markets typically takes 6 to 18 months to flow through, as
           buyer sentiment, credit availability, and broader economic conditions all play a role.
         </p>
       </Band>
@@ -375,7 +425,7 @@ export default function RBACashRatePage() {
       {/* 2026 Meeting dates */}
       <Band spacing="compact">
         <div className="max-w-4xl">
-          <SectionHeading size="md" title="Remaining 2026 RBA Meeting Dates" />
+          <SectionHeading size="md" title="2027 RBA Meeting Dates" />
           <div className="mt-8 bg-white rounded-xl border border-line overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -386,10 +436,10 @@ export default function RBACashRatePage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
-                  {upcomingMeetings2026.map((m, i) => (
+                  {meetings2027.map((m, i) => (
                     <tr key={i} className="hover:bg-surface-warm transition-colors">
-                      <td className="px-4 py-3 text-ink">{m.dates} 2026</td>
-                      <td className="px-4 py-3 text-ink-muted">{m.decision} 2026</td>
+                      <td className="px-4 py-3 text-ink">{m.dates} 2027</td>
+                      <td className="px-4 py-3 text-ink-muted">{m.decision} 2027{m.smp ? ", with the Statement on Monetary Policy" : ""}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -398,14 +448,16 @@ export default function RBACashRatePage() {
             <div className="px-4 py-3 bg-surface-warm border-t border-line flex items-start gap-2 text-xs text-ink-muted">
               <Info className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" aria-hidden="true" />
               <span>
-                Dates are approximate and subject to change. Always check{" "}
+                Decisions are announced at 2:30pm (Sydney time) on the second day of each meeting. The minutes of the
+                December 2026 meeting are due on Tuesday 22 December 2026 at 11:30am AEDT. Dates are subject to change.
+                Always check{" "}
                 <a
-                  href="https://www.rba.gov.au"
+                  href="https://www.rba.gov.au/schedules-events/calendar/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline underline-offset-2 hover:text-ink"
                 >
-                  rba.gov.au
+                  the RBA calendar
                 </a>{" "}
                 for confirmed meeting dates.
               </span>
