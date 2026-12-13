@@ -5,6 +5,7 @@ import "./globals.css";
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "@/lib/constants";
 import { DEFAULT_OG_IMAGES } from "@/lib/og/defaults";
 import { Providers } from "@/components/analytics/Providers";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 
 // Two faces (v6, 15 Oct 2026): Schibsted Grotesk for body text, labels and
 // h3 down, and Source Serif 4 for h1, h2, the wordmark and big figures
@@ -120,6 +121,7 @@ export default function RootLayout({
           }}
         />
         <Providers>{children}</Providers>
+        <GoogleAnalytics />
       </body>
       <Script
         id="microsoft-clarity"
