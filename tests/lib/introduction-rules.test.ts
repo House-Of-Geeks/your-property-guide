@@ -32,6 +32,29 @@ describe("decideIntroduction: who we introduce, and when the team reviews first"
     expect(coverageFor("buyers-agent", "NSW")).toBe("reviewed");
     expect(decideIntroduction({ service: "buyers-agent", introConsent: true, suburb: "bondi-nsw-2026", state: "NSW", timeframe: "0-3-months", proStatus: "not-started" })).toMatchObject({ action: "hold" });
   });
+
+  describe("once the Buyer Leads campaign is switched on", () => {
+    const buyer = { service: "buyers-agent" as const, introConsent: true, suburb: "bondi-nsw-2026", state: "NSW" as const, timeframe: "6-12-months" as const, proStatus: "comparing" as const, buyerCampaignOn: true };
+
+    it("delivers a buyer who ticked the box and named a suburb", () => {
+      expect(decideIntroduction(buyer)).toEqual({ action: "deliver" });
+    });
+
+    it("still never introduces without the tick, or someone who already has a buyer's agent", () => {
+      expect(decideIntroduction({ ...buyer, introConsent: false })).toMatchObject({ action: "not-introduced" });
+      expect(decideIntroduction({ ...buyer, proStatus: "already-engaged" })).toMatchObject({ action: "not-introduced" });
+    });
+
+    it("still holds a buyer who gave only a state: there is no suburb to match", () => {
+      expect(decideIntroduction({ ...buyer, suburb: null })).toMatchObject({ action: "hold", reason: expect.stringContaining("no suburb") });
+    });
+
+    it("changes nothing for sellers", () => {
+      const seller = { service: "selling-agent" as const, state: "QLD" as const, suburb: "burpengary-qld-4505", proStatus: "not-started" as const, introConsent: true, buyerCampaignOn: true };
+      expect(decideIntroduction({ ...seller, timeframe: "12-plus-months" })).toMatchObject({ action: "hold", reason: expect.stringContaining("six months") });
+      expect(decideIntroduction({ ...seller, timeframe: "0-3-months" })).toEqual({ action: "deliver" });
+    });
+  });
 });
 
 describe("what people are told", () => {

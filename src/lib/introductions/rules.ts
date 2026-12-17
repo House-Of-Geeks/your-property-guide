@@ -38,8 +38,9 @@ export type ProStatus = "not-started" | "comparing" | "already-listed" | "alread
  *
  * Selling: Andy confirmed Australia-wide seller coverage on 13 Oct 2026.
  * Buyer's agents: the network is still being built, so every request is
- * reviewed by hand and nothing is promised. Change these only when the
- * partner list changes.
+ * reviewed by hand and nothing is promised, until the Buyer Leads campaign
+ * is switched on (buyerCampaignOn, 9 Dec 2026), when the server delivers
+ * them. Change these only when the partner list changes.
  */
 export type CoverageLevel = "direct" | "reviewed" | "none";
 
@@ -97,6 +98,14 @@ export interface IntroRequestFacts {
   timeframe?: Timeframe | null;
   proStatus?: ProStatus | null;
   introConsent: boolean;
+  /**
+   * Server only: the Sent 24/7 Buyer Leads campaign is switched on
+   * (SENT247_BUYER_CAMPAIGN_ID, set once it has buyer's agents linked). A
+   * buyer's agent request in "reviewed" coverage is then delivered like a
+   * seller's, instead of waiting for the team. The form's availability copy
+   * (availabilityNote, read in the browser) doesn't see this flag.
+   */
+  buyerCampaignOn?: boolean;
 }
 
 export type IntroDecision =
@@ -114,7 +123,8 @@ export function decideIntroduction(f: IntroRequestFacts): IntroDecision {
   const level = coverageFor(f.service, f.state ?? null);
   if (level === "none") return { action: "hold", reason: "outside partner coverage" };
   if (!f.suburb?.trim()) return { action: "hold", reason: "no suburb: team to confirm the area" };
-  if (level === "reviewed") return { action: "hold", reason: `${SERVICES[f.service].short} requests are reviewed by hand` };
+  const buyerDirect = f.service === "buyers-agent" && f.buyerCampaignOn === true;
+  if (level === "reviewed" && !buyerDirect) return { action: "hold", reason: `${SERVICES[f.service].short} requests are reviewed by hand` };
   if (f.service === "selling-agent" && (!f.timeframe || !NEAR_TERM.has(f.timeframe))) {
     return { action: "hold", reason: "selling more than six months out: team to follow up" };
   }

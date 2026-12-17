@@ -21,6 +21,14 @@ export interface DataUpdate {
 
 export const DATA_UPDATES: DataUpdate[] = [
   {
+    date: "2026-12-07",
+    kind: "guide",
+    title: "Victorian stamp duty pledge: phasing and land tax added",
+    description:
+      "The first home buyer stamp duty guide now sets out the Coalition's phasing ($700,000 in 2027-28 to $1 million from 2030-31), the removal of the $10,000 First Home Owner Grant, the land tax threshold plan and a correction that the exemption does not start straight away. Still a pledge, not law.",
+    href: "/guides/no-stamp-duty-1-million-victoria-first-home-buyers",
+  },
+  {
     date: "2026-12-04",
     kind: "guide",
     title: "Cotality November 2026 home values",
