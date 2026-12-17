@@ -8,10 +8,15 @@ import { RETIRED_SITEMAP_SECTIONS } from "./src/lib/retired-sitemap";
 const NON_LOCALITY_REDIRECTS = nonLocalities.entries.flatMap((e) => {
   const target = e.parent ? `/suburbs/${e.parent}` : `/postcodes/${e.postcode}`;
   return [
-    { source: `/suburbs/${e.slug}`, destination: target, permanent: true },
-    { source: `/suburbs/${e.slug}/:path*`, destination: e.parent ? `${target}/:path*` : target, permanent: true },
+    { source: `/suburbs/${e.slug}{/}?`, destination: target, permanent: true },
+    { source: `/suburbs/${e.slug}/:path*{/}?`, destination: e.parent ? `${target}/:path*` : target, permanent: true },
   ];
 });
+
+// What Next does with trailing slashes by default (trailingSlash: false), as
+// a rule of our own so it can sit after the non-locality rules: every other
+// /path/ gets a 308 to /path, the same source and status Next generates.
+const TRAILING_SLASH = { source: "/:path+/", destination: "/:path+", permanent: true };
 
 // The listing sections retired on 14 Oct 2026 that had a child sitemap at
 // /{section}/sitemap.xml: the redirect skips that one file, and
@@ -28,6 +33,12 @@ function retiredSection(section: string, destination: string) {
 }
 
 const nextConfig: NextConfig = {
+  // Next's own trailing-slash redirect runs before every rule in redirects(),
+  // so /suburbs/browns-plains-bc-qld-4118/ went first to the BC address and
+  // only then to Browns Plains: two hops. It is off here, and redirects()
+  // strips the slash itself with the same 308 (TRAILING_SLASH below), after
+  // the non-locality rules, which take the slash in the one hop.
+  skipTrailingSlashRedirect: true,
   // Edge-cache static blog covers aggressively. They live in /public so are
   // immutable per deploy; a 1-year immutable header lets visitors and the
   // CDN keep them out of "fast origin transfer" billing after first hit.
@@ -53,6 +64,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // "South Melbourne DC", "Penrith Plaza", "Parliament House": not places
+      // people live. Each goes to the real suburb of that name in its
+      // postcode, or to the postcode page (29 Sep 2026, 290 entries). First,
+      // with or without a trailing slash, so each address lands in one hop.
+      ...NON_LOCALITY_REDIRECTS,
+      // Then the slash strip, ahead of everything else, where Next's built-in
+      // one stood: the rules below see the same slash-free paths as before.
+      TRAILING_SLASH,
       // The HTML sitemap moved from /site-map to /sitemap. /sitemap.xml stays
       // the XML index; these two old HTML addresses fold into the new page.
       { source: "/site-map", destination: "/sitemap", statusCode: 301 },
@@ -85,8 +104,8 @@ const nextConfig: NextConfig = {
       // the site is an education and introduction service, not a listings
       // portal. The listing routes drew no clicks in 90 days of Search
       // Console data and nothing in Bing, so each one goes, in one hop, to
-      // the page that now serves its reader. Listed before the suburb and
-      // non-locality rules. `:path*` matches the bare path too (/buy), and
+      // the page that now serves its reader. Listed before the suburb listing
+      // rule. `:path*` matches the bare path too (/buy), and
       // only whole segments, so /buying, /rental-yield-calculator and
       // /selling-guide are untouched. The 17 legacy /buy/*-thomson slug
       // redirects (property slug migration) are folded into the /buy rule:
@@ -109,10 +128,6 @@ const nextConfig: NextConfig = {
         destination: "/suburbs/:slug",
         permanent: true,
       },
-      // "South Melbourne DC", "Penrith Plaza", "Parliament House": not places
-      // people live. Each goes to the real suburb of that name in its
-      // postcode, or to the postcode page (29 Sep 2026, 290 entries).
-      ...NON_LOCALITY_REDIRECTS,
     ];
   },
   images: {

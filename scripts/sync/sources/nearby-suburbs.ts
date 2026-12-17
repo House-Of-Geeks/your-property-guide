@@ -10,6 +10,7 @@
 import "dotenv/config";
 import { prisma } from "../db";
 import { startSync, finishSync, failSync, log } from "../logger";
+import { isNonLocalitySlug } from "../../../src/lib/non-localities";
 
 const SOURCE_ID    = "nearby-suburbs";
 const MAX_NEARBY   = 6;
@@ -55,7 +56,9 @@ export async function run(): Promise<void> {
         const lng1 = s.lng!;
 
         const nearest = stateSuburbs
-          .filter((t) => t.id !== s.id && t.lat !== null && t.lng !== null)
+          // A delivery name or hidden row is never a neighbour. Filtered
+          // before the slice so every suburb still gets six real ones.
+          .filter((t) => t.id !== s.id && t.lat !== null && t.lng !== null && !isNonLocalitySlug(t.slug))
           .map((t) => ({ slug: t.slug, dist: haversineKm(lat1, lng1, t.lat!, t.lng!) }))
           .filter((t) => t.dist <= MAX_RADIUS_KM)
           .sort((a, b) => a.dist - b.dist)
