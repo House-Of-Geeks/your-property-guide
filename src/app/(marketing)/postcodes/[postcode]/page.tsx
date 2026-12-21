@@ -87,7 +87,7 @@ function LinkedList({ items }: { items: { slug: string; name: string }[] }) {
       {items.map((s, i) => (
         <span key={s.slug}>
           {i > 0 && (i === items.length - 1 ? " and " : ", ")}
-          <Link href={`/suburbs/${s.slug}`} className="font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-primary hover:decoration-primary">
+          <Link prefetch={false} href={`/suburbs/${s.slug}`} className="font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-primary hover:decoration-primary">
             {s.name}
           </Link>
         </span>
@@ -281,14 +281,14 @@ export default async function PostcodePage({ params }: PostcodePageProps) {
                     {suburbs.map((suburb) => (
                       <tr key={suburb.slug} className="border-b border-line last:border-0">
                         <th scope="row" className="py-3 px-4 text-left font-medium">
-                          <Link href={`/suburbs/${suburb.slug}`} className="text-ink underline decoration-line-strong underline-offset-4 hover:text-primary hover:decoration-primary">
+                          <Link prefetch={false} href={`/suburbs/${suburb.slug}`} className="text-ink underline decoration-line-strong underline-offset-4 hover:text-primary hover:decoration-primary">
                             {suburb.name}
                           </Link>
                         </th>
                         {anyHouse && (
                           <td className="py-3 px-4 text-right text-ink">
                             {suburb.medianHousePrice > 0 ? (
-                              <Link href={`/suburbs/${suburb.slug}#market`} className="hover:text-primary" aria-label={`${suburb.name} house prices`}>
+                              <Link prefetch={false} href={`/suburbs/${suburb.slug}#market`} className="hover:text-primary" aria-label={`${suburb.name} house prices`}>
                                 {formatPriceFull(suburb.medianHousePrice)}
                               </Link>
                             ) : "–"}
@@ -305,7 +305,7 @@ export default async function PostcodePage({ params }: PostcodePageProps) {
               <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3 border-t border-line sm:border-t-0">
                 {suburbs.map((suburb, i) => (
                   <li key={suburb.slug} className={`border-b border-line ${i < 2 ? "sm:border-t" : ""} ${i === 2 ? "lg:border-t" : ""}`}>
-                    <Link href={`/suburbs/${suburb.slug}`} className="flex items-baseline justify-between gap-4 py-3 text-[15px] text-ink hover:text-primary transition-colors">
+                    <Link prefetch={false} href={`/suburbs/${suburb.slug}`} className="flex items-baseline justify-between gap-4 py-3 text-[15px] text-ink hover:text-primary transition-colors">
                       <span className="font-medium">{suburb.name}</span>
                       {suburb.schools.length > 0 && (
                         <span className="text-sm text-ink-muted">{`${suburb.schools.length} school${suburb.schools.length === 1 ? "" : "s"}`}</span>
@@ -348,7 +348,7 @@ export default async function PostcodePage({ params }: PostcodePageProps) {
                       {parent && (
                         <>
                           {" in "}
-                          <Link href={`/suburbs/${parent.slug}`} className="underline decoration-line-strong underline-offset-4 hover:text-primary">
+                          <Link prefetch={false} href={`/suburbs/${parent.slug}`} className="underline decoration-line-strong underline-offset-4 hover:text-primary">
                             {parent.name}
                           </Link>
                         </>
@@ -389,7 +389,7 @@ export default async function PostcodePage({ params }: PostcodePageProps) {
                       <tr key={i} className="border-b border-line last:border-b-0">
                         <td className="py-3 px-4">
                           {schoolSlug ? (
-                            <Link href={`/schools/${schoolSlug}`} className="font-medium text-ink hover:text-primary transition-colors">
+                            <Link prefetch={false} href={`/schools/${schoolSlug}`} className="font-medium text-ink hover:text-primary transition-colors">
                               {school.name}
                             </Link>
                           ) : (
@@ -401,7 +401,7 @@ export default async function PostcodePage({ params }: PostcodePageProps) {
                         <td className="py-3 px-4 text-ink-muted capitalize hidden sm:table-cell">{school.sector}</td>
                         <td className="py-3 px-4 text-right text-ink">{school.icsea ?? "–"}</td>
                         <td className="py-3 px-4 hidden md:table-cell">
-                          <Link href={`/suburbs/${school.suburbSlug}/schools`} className="text-ink-muted hover:text-primary transition-colors">
+                          <Link prefetch={false} href={`/suburbs/${school.suburbSlug}/schools`} className="text-ink-muted hover:text-primary transition-colors">
                             {school.suburbName}
                           </Link>
                         </td>
