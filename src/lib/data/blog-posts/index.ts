@@ -2,6 +2,7 @@
 // publication order the site relies on: newest first. blogs.ts re-exports
 // this array, so importers are unchanged.
 import type { BlogPost } from "@/types";
+import { post as australia_housing_market_shed_500_billion_2026_investors_2027_buyers } from "./australia-housing-market-shed-500-billion-2026-investors-2027-buyers";
 import { post as cotality_november_2026_home_values_fall_eighth_month } from "./cotality-november-2026-home-values-fall-eighth-month";
 import { post as no_stamp_duty_1_million_victoria_first_home_buyers } from "./no-stamp-duty-1-million-victoria-first-home-buyers";
 import { post as cotality_october_2026_housing_downturn_seventh_month } from "./cotality-october-2026-housing-downturn-seventh-month";
@@ -66,6 +67,7 @@ import { post as negative_gearing_changes_2026_budget } from "./negative-gearing
 import { post as cgt_changes_2026_budget } from "./cgt-changes-2026-budget";
 
 export const blogPosts: BlogPost[] = [
+  australia_housing_market_shed_500_billion_2026_investors_2027_buyers,
   cotality_november_2026_home_values_fall_eighth_month,
   no_stamp_duty_1_million_victoria_first_home_buyers,
   cotality_october_2026_housing_downturn_seventh_month,

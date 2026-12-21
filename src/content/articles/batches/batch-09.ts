@@ -58,6 +58,10 @@ export const batch9: ArticleCampaignBatch = {
     hook: "Spring brings the biggest buyer audience of the year, and a spring sale is prepared in July: the number, the agent, the presentation, then the launch.",
     cta: "selling-plan",
   },
+  "australia-housing-market-shed-500-billion-2026-investors-2027-buyers": {
+    hook: "Lower prices on the listing do not automatically mean a bigger loan while the cash rate is 4.85% and lenders still test you on a higher rate. Know your borrowing limit and your walk-away price before you negotiate.",
+    cta: "buying-plan",
+  },
   "are-house-prices-crashing-in-australia": {
     hook: "In a falling market, recent sales matter more than last year’s peak. With values down six months running and stock building, a seller needs a number from recent sales and marketing that reaches the buyers still active, and a buyer has room to negotiate.",
     cta: "selling-plan",

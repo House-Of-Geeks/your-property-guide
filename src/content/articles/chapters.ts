@@ -157,6 +157,7 @@ const BUYING: Readonly<Record<string, number>> = {
   "sydney-property-market-2026": 4,
   "sydney-vs-melbourne-property-market": 4,
   "top-5-suburbs-families-moreton-bay": 4,
+  "australia-housing-market-shed-500-billion-2026-investors-2027-buyers": 4,
   "cotality-october-2026-housing-downturn-seventh-month": 4,
   "cotality-november-2026-home-values-fall-eighth-month": 4,
   "building-pest-inspection": 5,
