@@ -259,7 +259,7 @@ export default async function SchoolPage({ params }: SchoolPageProps) {
                     return (
                       <li key={other.acaraId}>
                         <Link
-                          href={`/schools/${otherSlug}`}
+                          prefetch={false} href={`/schools/${otherSlug}`}
                           className="flex items-center justify-between gap-2 text-sm text-ink hover:text-primary transition-colors group"
                         >
                           <span className="truncate group-hover:underline">{other.name}</span>

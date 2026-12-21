@@ -228,7 +228,7 @@ export default async function SuburbSchoolsPage({ params }: SuburbSchoolsPagePro
                         <tr key={school.name} className="border-b border-line last:border-0">
                           <th scope="row" className="py-3 px-4 text-left font-medium">
                             {schoolSlug ? (
-                              <Link href={`/schools/${schoolSlug}`} className="text-ink hover:text-primary transition-colors">
+                              <Link prefetch={false} href={`/schools/${schoolSlug}`} className="text-ink hover:text-primary transition-colors">
                                 {school.name}
                               </Link>
                             ) : (
@@ -263,7 +263,7 @@ export default async function SuburbSchoolsPage({ params }: SuburbSchoolsPagePro
                     <li key={school.name} className="flex items-start justify-between gap-4 border-b border-line py-3">
                       <div className="min-w-0">
                         {schoolSlug ? (
-                          <Link href={`/schools/${schoolSlug}`} className="font-medium text-ink hover:text-primary transition-colors">
+                          <Link prefetch={false} href={`/schools/${schoolSlug}`} className="font-medium text-ink hover:text-primary transition-colors">
                             {school.name}
                           </Link>
                         ) : (
