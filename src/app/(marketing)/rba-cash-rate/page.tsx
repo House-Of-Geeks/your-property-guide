@@ -263,9 +263,24 @@ export default function RBACashRatePage() {
             have weakened significantly.
           </p>
           <p className="mt-4 text-base text-ink-muted leading-relaxed">
-            The minutes of the December meeting are due on <strong>Tuesday 22 December 2026 at 11:30am AEDT</strong>. The
-            next decision is due on <strong>Tuesday 9 February 2027 at 2:30pm AEDT</strong>, alongside the February 2027
-            Statement on Monetary Policy, with a media conference at 3:30pm AEDT.
+            The{" "}
+            <a
+              href="https://www.rba.gov.au/monetary-policy/rba-board-minutes/2026/2026-12-08.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink"
+            >
+              December 2026 meeting minutes
+            </a>{" "}
+            record a unanimous decision to leave the cash rate target unchanged at <strong>4.85%</strong>. Market pricing
+            implied no further increases and almost 50 basis points of cuts over 2027, though options pricing still
+            included a chance of further rises. Inflation remained well above target; staff November forecasts were for
+            inflation to remain above 3% until late 2027. Members said 2027 looks like a challenging policy environment
+            and agreed to be ready to adjust in either direction.
+          </p>
+          <p className="mt-4 text-base text-ink-muted leading-relaxed">
+            The next decision is due on <strong>Tuesday 9 February 2027 at 2:30pm AEDT</strong>, alongside the February
+            2027 Statement on Monetary Policy, with a media conference at 3:30pm AEDT.
           </p>
           <p className="mt-4 text-base text-ink-muted leading-relaxed">
             <strong>Labour market update:</strong> the ABS reported on 17 December 2026 that the seasonally adjusted
@@ -283,6 +298,17 @@ export default function RBACashRatePage() {
                 ABS: unemployment rate falls to 4.8%
               </a>{" "}
               (17 December 2026)
+            </li>
+            <li>
+              <a
+                href="https://www.rba.gov.au/monetary-policy/rba-board-minutes/2026/2026-12-08.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink"
+              >
+                RBA Board minutes, 8 December 2026 meeting
+              </a>{" "}
+              (published 22 December 2026)
             </li>
             <li>
               <a
@@ -305,6 +331,7 @@ export default function RBACashRatePage() {
               </a>
             </li>
           </ul>
+          <p className="mt-8 text-sm text-ink-subtle">Last updated 22 December 2026.</p>
         </div>
       </Band>
 
@@ -373,7 +400,6 @@ export default function RBACashRatePage() {
               (decision and media conference times)
             </li>
           </ul>
-          <p className="mt-8 text-sm text-ink-subtle">Last updated 22 December 2026.</p>
         </div>
       </Band>
 
@@ -469,7 +495,7 @@ export default function RBACashRatePage() {
               <Info className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" aria-hidden="true" />
               <span>
                 Decisions are announced at 2:30pm (Sydney time) on the second day of each meeting. The minutes of the
-                December 2026 meeting are due on Tuesday 22 December 2026 at 11:30am AEDT. Dates are subject to change.
+                December 2026 meeting were published on 22 December 2026. Dates are subject to change.
                 Always check{" "}
                 <a
                   href="https://www.rba.gov.au/schedules-events/calendar/"
