@@ -153,7 +153,7 @@ export default function RBACashRatePage() {
         description="Track the RBA cash rate history and understand how interest rate changes affect Australian property prices. Updated with each RBA decision."
         url="/rba-cash-rate"
         datePublished="2026-01-01"
-        dateModified="2026-12-14"
+        dateModified="2026-12-22"
       />
 
       {/* Hero: the current rate sits beside the H1 on the first screen. */}
@@ -175,6 +175,10 @@ export default function RBACashRatePage() {
             </p>
             <p className="mt-4 text-base font-semibold text-ink">
               Next decision: Tuesday 9 February 2027, 2:30pm AEDT
+            </p>
+            <p className="mt-4 text-sm text-ink-muted">
+              Unemployment (seasonally adjusted, November 2026):{" "}
+              <strong className="text-ink">4.8%</strong>
             </p>
             <Link
               href="#december-2026-decision"
@@ -263,7 +267,23 @@ export default function RBACashRatePage() {
             next decision is due on <strong>Tuesday 9 February 2027 at 2:30pm AEDT</strong>, alongside the February 2027
             Statement on Monetary Policy, with a media conference at 3:30pm AEDT.
           </p>
+          <p className="mt-4 text-base text-ink-muted leading-relaxed">
+            <strong>Labour market update:</strong> the ABS reported on 17 December 2026 that the seasonally adjusted
+            unemployment rate fell to <strong>4.8%</strong> in November, from <strong>4.9%</strong>. Employment fell by
+            42,000 full-time jobs and rose by 60,000 part-time jobs in the month.
+          </p>
           <ul className="mt-6 space-y-2 list-disc pl-5 text-base text-ink-muted marker:text-ink-subtle">
+            <li>
+              <a
+                href="https://www.abs.gov.au/media-centre/media-releases/unemployment-rate-falls-48"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink"
+              >
+                ABS: unemployment rate falls to 4.8%
+              </a>{" "}
+              (17 December 2026)
+            </li>
             <li>
               <a
                 href="https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
@@ -353,7 +373,7 @@ export default function RBACashRatePage() {
               (decision and media conference times)
             </li>
           </ul>
-          <p className="mt-8 text-sm text-ink-subtle">Last updated 14 December 2026.</p>
+          <p className="mt-8 text-sm text-ink-subtle">Last updated 22 December 2026.</p>
         </div>
       </Band>
 
