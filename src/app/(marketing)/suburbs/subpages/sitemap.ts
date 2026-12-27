@@ -10,7 +10,7 @@ import { unstable_cache } from "next/cache";
 import { SITE_URL } from "@/lib/constants";
 import { getIndexableSuburbsForSitemaps } from "@/lib/sitemap-data";
 import { getSuburbSlugsWithRentalData } from "@/lib/services/rental-service";
-import { getSuburbSlugsWithReliablePrice } from "@/lib/services/suburb-service";
+import { getSuburbSlugsWithReliablePrice, getSuburbSlugsWithSchools } from "@/lib/services/suburb-service";
 import { NOT_PLACES_VERSION } from "@/lib/non-localities";
 
 // Suburb intent sub-pages (/suburbs/[slug]/schools etc.). Split into one
@@ -34,8 +34,15 @@ export async function generateSitemaps() {
   return SUBPAGE_TYPES.map((id) => ({ id }));
 }
 
-// schools carries real data for every suburb and stays in the sitemap
-// unconditionally. rental-market is gated below on having a rental row
+// schools is gated on having a school within 40 km (fix item 42): the rest say
+// "We have no school data" and noindex themselves.
+const getCachedSchoolSuburbs = unstable_cache(
+  async () => getSuburbSlugsWithSchools(),
+  ["sitemap-school-suburbs:v1", NOT_PLACES_VERSION],
+  { revalidate: 86400, tags: ["sitemap-suburbs"] },
+);
+
+// rental-market is gated below on having a rental row
 // (5,530 of 17,872 indexable suburbs on 8 Sep 2026): the rest render "No
 // rental data available yet" and noindex themselves (fix item 13).
 const getCachedRentalSuburbs = unstable_cache(
@@ -74,6 +81,10 @@ export async function getSubpageSitemapLinks(type: string): Promise<SubpageSitem
 
   let suburbs = await getIndexableSuburbsForSitemaps();
 
+  if (type === "schools") {
+    const withSchools = new Set(await getCachedSchoolSuburbs());
+    suburbs = suburbs.filter(({ slug }) => withSchools.has(slug));
+  }
   if (type === "rental-market") {
     const withData = new Set(await getCachedRentalSuburbs());
     suburbs = suburbs.filter(({ slug }) => withData.has(slug));
