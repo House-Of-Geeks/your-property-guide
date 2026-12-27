@@ -292,6 +292,8 @@ count; item 44 asks for the exports to confirm it. Working files: session scratc
       routes first, verified HIT on the second request, then the robots change.
 - [ ] 42. [code] Suburb schools sub-pages that say "No schools found" (2 of 50 sampled, about 4% of 17,872) are
       indexable and in the sitemap: soft-404 candidates. Change: noindex on the empty state. Folds into item 14.
+      BUILT 27 Dec 2026, branch `fix/empty-schools-pages-index`: noindex, follow on the empty state, and the schools
+      sitemap leaves those suburbs out by the same rule (no school within 40 km, `src/lib/school-proximity.ts`).
 - [ ] 43. [optional] Comparison links in canonical order. Each profile links six comparisons self-first, so about half
       point at the non-canonical order (the "Alternate page with proper canonical tag" row; working as designed).
       Linking the canonical order saves the duplicate crawl but puts the other suburb first on the page the visitor

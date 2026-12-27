@@ -1,3 +1,4 @@
+import { suburbSlugsWithSchools } from "@/lib/school-proximity";
 import { MAX_REPRESENTATIVE_KM, stationDistanceFor } from "@/lib/climate";
 import { cache } from "react";
 import { RELIABLE_SALES_SOURCES } from "@/lib/suburb-data-quality";
@@ -441,6 +442,17 @@ export async function getSuburbSlugsWithReliablePrice(): Promise<string[]> {
     select: { slug: true, ...INDEX_ROW_SELECT },
   });
   return rows.filter(hasPublishedHouseMedian).map((r) => r.slug);
+}
+
+// Suburbs whose schools page has a school on it: the schools sitemap gate.
+// One query after another: the runtime pool holds a single connection.
+export async function getSuburbSlugsWithSchools(): Promise<string[]> {
+  const suburbs = await db.suburb.findMany({
+    where: LOCALITIES_ONLY,
+    select: { id: true, slug: true, lat: true, lng: true },
+  });
+  const schools = await db.school.findMany({ select: { lat: true, lng: true, suburbId: true } });
+  return suburbSlugsWithSchools(suburbs, schools);
 }
 
 // Suburb profiles that do not noindex themselves: every locality, less the

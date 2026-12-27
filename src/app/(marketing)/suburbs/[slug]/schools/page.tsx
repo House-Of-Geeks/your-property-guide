@@ -68,6 +68,9 @@ export async function generateMetadata({ params }: SuburbSchoolsPageProps): Prom
     title,
     description,
     alternates: { canonical },
+    // Nothing to list: out of the index, and out of the sub-page sitemap by the
+    // same rule (src/lib/school-proximity.ts).
+    robots: schools.length === 0 ? { index: false, follow: true } : undefined,
     // og titles don't get the root title.template — brand them explicitly
     openGraph: { ...DEFAULT_OG, url: canonical, title: `${title} | ${SITE_NAME}`, description, type: "website" },
     twitter: { card: "summary_large_image" },

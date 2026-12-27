@@ -245,7 +245,7 @@ describe("lists that must not carry them", () => {
     // moves. The key moves with the list.
     const cached: Record<string, number> = {
       "src/lib/sitemap-data.ts": 2,
-      "src/app/(marketing)/suburbs/subpages/sitemap.ts": 2,
+      "src/app/(marketing)/suburbs/subpages/sitemap.ts": 3,
       "src/app/(marketing)/postcodes/sitemap.ts": 1,
       "src/app/(marketing)/postcodes/page.tsx": 1,
       "src/app/(marketing)/compare/sitemap.ts": 1,
