@@ -16,6 +16,16 @@ export function introCheckInsEnabled(): boolean {
   return process.env.INTRO_CHECKIN_ENABLED === "true";
 }
 
+/**
+ * The rental appraisal form on the property management fee pages. It promises
+ * a call from a property manager, so it stays off until one is signed up to
+ * take the requests: set RENTAL_APPRAISAL_ENABLED to exactly "true", then
+ * redeploy.
+ */
+export function rentalAppraisalEnabled(): boolean {
+  return process.env.RENTAL_APPRAISAL_ENABLED === "true";
+}
+
 export interface SiteFlags {
   series: boolean;
   checkIns: boolean;

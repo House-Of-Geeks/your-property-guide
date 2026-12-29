@@ -4,6 +4,8 @@ import Link from "next/link";
 import { PropertyManagementFeesCalculator } from "@/components/calculators/PropertyManagementFeesCalculator";
 import { CalculatorPageLayout, type CalculatorPageFrontmatter } from "@/components/calculators/CalculatorPageLayout";
 import type { FaqItem, RelatedGuide } from "@/components/guide";
+import { RentalAppraisalForm } from "@/components/suburb/RentalAppraisalForm";
+import { rentalAppraisalEnabled } from "@/lib/flags";
 import { SITE_URL } from "@/lib/constants";
 import { STATE_NAMES } from "@/lib/data/commission-rates";
 import {
@@ -101,7 +103,16 @@ export default function PropertyManagementFeesCalculatorPage() {
   return (
     <CalculatorPageLayout
       frontmatter={FRONTMATTER}
-      calculator={<PropertyManagementFeesCalculator />}
+      calculator={
+        <>
+          <PropertyManagementFeesCalculator />
+          {rentalAppraisalEnabled() && (
+            <div className="mx-auto mt-10 max-w-2xl">
+              <RentalAppraisalForm source="property-management-fees-calculator-rental-appraisal" />
+            </div>
+          )}
+        </>
+      }
       faqs={FAQS}
       related={RELATED}
       explainer={

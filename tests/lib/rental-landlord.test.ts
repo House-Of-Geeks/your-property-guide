@@ -270,6 +270,13 @@ describe("the page keeps its gates", () => {
     expect(form).not.toMatch(/useRouter|useSearchParams/);
     expect(form).toContain("website");
   });
+  it("sits on the fee guide and calculator only behind RENTAL_APPRAISAL_ENABLED", () => {
+    for (const p of ["guides/property-management-fees-australia", "property-management-fees-calculator"]) {
+      const page = fs.readFileSync(`src/app/(marketing)/${p}/page.tsx`, "utf8");
+      expect(page).toMatch(/rentalAppraisalEnabled\(\) && (\(\s*<div[^>]*>\s*)?<RentalAppraisalForm source="[a-z-]+-rental-appraisal" \/>/);
+      expect(page.match(/<RentalAppraisalForm/g)).toHaveLength(1);
+    }
+  });
 });
 
 // Jos ruled: no link-outs to LocalAgentFinder or WhichRealEstateAgent. They

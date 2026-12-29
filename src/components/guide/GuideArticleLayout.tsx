@@ -47,6 +47,8 @@ interface GuideArticleLayoutProps {
   related?: readonly RelatedGuide[];
   /** Full-width block between the hero and the article (a calculator on a calculator-first guide). */
   beforeBody?: React.ReactNode;
+  /** A form or tool after the read and before the FAQs, outside the article styles (they recolour its text). */
+  afterBody?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -78,6 +80,7 @@ export function GuideArticleLayout({
   faqs = [],
   related = [],
   beforeBody,
+  afterBody,
   children,
 }: GuideArticleLayoutProps) {
   const persona = frontmatter.persona ? PERSONA_BY_ID[frontmatter.persona] : null;
@@ -237,6 +240,8 @@ export function GuideArticleLayout({
                 {nextStep === "buying" && <GuideNextStep audience="buying" from={from} />}
               </>
             )}
+
+            {afterBody && <div className="my-12">{afterBody}</div>}
 
             <Faq items={faqs} id="faq" />
             <RelatedGuides items={relatedItems} />

@@ -11,6 +11,8 @@ import {
   type SourceItem,
 } from "@/components/guide";
 import { PropertyManagementFeesCalculator } from "@/components/calculators/PropertyManagementFeesCalculator";
+import { RentalAppraisalForm } from "@/components/suburb/RentalAppraisalForm";
+import { rentalAppraisalEnabled } from "@/lib/flags";
 import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 import {
@@ -156,6 +158,7 @@ export default function PropertyManagementFeesGuide() {
       toc={TOC}
       faqs={PM_FEES_FAQS}
       related={RELATED}
+      afterBody={rentalAppraisalEnabled() && <RentalAppraisalForm source="property-management-fees-guide-rental-appraisal" />}
     >
       <Callout variant="info" title="The headline rate is just the start">
         <p>
