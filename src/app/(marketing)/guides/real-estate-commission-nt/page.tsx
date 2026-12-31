@@ -21,7 +21,7 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { COMMISSION_PAA_FAQ } from "@/lib/data/commission-faqs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Real Estate Commission NT 2026: Rates, Fees & Calculator",
+  title: "Real Estate Commission NT 2027: Rates, Fees & Calculator",
   description:
     "What real estate agents charge in the Northern Territory: typical commission of 2.4% to 2.7% (2.5% most common), a calculator preset to the NT rate, worked dollar examples, GST, what's included, and how to negotiate.",
   slug: "real-estate-commission-nt",

@@ -25,8 +25,8 @@ const PATH = "/property-valuation";
 // The <title> stays inside the ~60-character SERP budget before the
 // " | Your Property Guide" suffix; the long form is the H1 and the WebPage
 // name (tests/seo/titles.test.ts).
-const TITLE = "Property Valuation Australia: Appraisal vs Estimate (2026)";
-const HEADLINE = "Property Valuation in Australia: Appraisal vs Valuation vs Online Estimate (2026)";
+const TITLE = "Property Valuation Australia: Appraisal vs Estimate (2027)";
+const HEADLINE = "Property Valuation in Australia: Appraisal vs Valuation vs Online Estimate (2027)";
 const DESCRIPTION =
   "Appraisal, licensed valuation ($300 to $600) or online estimate: what each is for, when a lender needs one, and a suburb range from published sales medians.";
 const PUBLISHED = "2026-09-30";
@@ -144,7 +144,7 @@ export default function PropertyValuationPage() {
         }
       >
         <HeroTitle>
-          Property valuation in Australia: appraisal vs valuation vs online estimate (2026)
+          Property valuation in Australia: appraisal vs valuation vs online estimate (2027)
         </HeroTitle>
         <HeroLead>
           Ask what a property is worth in Australia and you get three different numbers. A real estate

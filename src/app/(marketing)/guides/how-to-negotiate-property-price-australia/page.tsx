@@ -21,7 +21,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How to negotiate property price in Australia: a buyer's guide (2026)",
+  title: "How to negotiate property price in Australia: a buyer's guide (2027)",
   description:
     "Practical, agent-aware negotiation tactics for buying property in Australia. Opening offers, counter-offer logic, conditional clauses, walk-away triggers and the mistakes that cost real money.",
   slug: "how-to-negotiate-property-price-australia",

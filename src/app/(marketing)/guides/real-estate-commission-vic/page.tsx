@@ -21,8 +21,8 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { COMMISSION_PAA_FAQ } from "@/lib/data/commission-faqs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Real Estate Commission VIC 2026: Melbourne Rates, Fees & Calculator",
-  h1: "Real Estate Commission VIC 2026: Melbourne & VIC Rates, Fees & Calculator",
+  title: "Real Estate Commission VIC 2027: Melbourne Rates, Fees & Calculator",
+  h1: "Real Estate Commission VIC 2027: Melbourne & VIC Rates, Fees & Calculator",
   description:
     "What real estate agents charge in Melbourne and across Victoria: the typical 1.6% to 2.5% commission range, a calculator preset to the VIC rate, worked examples on common sale prices, how GST applies, what's included, and how to negotiate.",
   slug: "real-estate-commission-vic",

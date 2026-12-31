@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Renter's Rights in South Australia: Complete Guide (2026)",
+  title: "Renter's Rights in South Australia: Complete Guide (2027)",
   description:
     "SA tenant rights: bond, rent increases, repairs, entry rights, and ending a tenancy under the Residential Tenancies Act 1995, plus SACAT dispute resolution.",
   slug: "renters-rights-sa",

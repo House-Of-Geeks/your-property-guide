@@ -73,10 +73,10 @@ export default async function BuyingGuideThanksPage({ searchParams }: PageProps)
 
           <div className="tone-light mt-8 lg:mt-10 max-w-xl border-y border-line py-5 sm:py-6">
             <div className="flex items-start gap-4 sm:gap-5">
-              <BookCover guide="buying" eager className="w-[64px] sm:w-[84px]" sizes="90px" label={`Cover of ${GUIDE_BOOKS.buying.name}, 2026 edition`} />
+              <BookCover guide="buying" eager className="w-[64px] sm:w-[84px]" sizes="90px" label={`Cover of ${GUIDE_BOOKS.buying.name}, 2027 edition`} />
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-ink leading-snug">Your buying guide (PDF)</p>
-                <p className="text-sm text-ink-muted mb-3">2026 edition, 10 chapters</p>
+                <p className="text-sm text-ink-muted mb-3">2027 edition, 10 chapters</p>
                 <a
                   href={BUYING_GUIDE_PDF_PATH}
                   download

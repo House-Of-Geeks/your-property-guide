@@ -37,7 +37,7 @@ export default async function OgCardPage({ searchParams }: { searchParams: Promi
         <div className="flex w-[660px] flex-col px-[72px] py-[60px]">
           <Brand />
           <div className="mt-auto">
-            <p className="text-[18px] font-medium uppercase tracking-[0.12em] text-primary">Free guide · 2026 edition</p>
+            <p className="text-[18px] font-medium uppercase tracking-[0.12em] text-primary">Free guide · 2027 edition</p>
             <p className="mt-5 font-display text-[88px] leading-[0.98] tracking-[-0.045em]">
               {first}
               <br />

@@ -38,7 +38,7 @@ const duty = (price: number) => calculateStampDuty(price, "SA", false, false, fa
 const HOMESTART = SHARED_EQUITY_SCHEMES.find((x) => x.state === "SA")!;
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Buyer Guide South Australia: Grants, Stamp Duty & Schemes (2026)",
+  title: "First Home Buyer Guide South Australia: Grants, Stamp Duty & Schemes (2027)",
   description:
     "First home buyers in South Australia: no stamp duty on a new home, off-the-plan apartment or land to build (no price cap), a grant of up to $15,000 on new homes, federal schemes and HomeStart shared equity.",
   slug: "first-home-buyer-sa",

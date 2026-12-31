@@ -21,8 +21,8 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { COMMISSION_PAA_FAQ } from "@/lib/data/commission-faqs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Real Estate Commission QLD 2026: Brisbane Rates, Fees & Calculator",
-  h1: "Real Estate Commission QLD 2026: Brisbane & QLD Rates, Fees & Calculator",
+  title: "Real Estate Commission QLD 2027: Brisbane Rates, Fees & Calculator",
+  h1: "Real Estate Commission QLD 2027: Brisbane & QLD Rates, Fees & Calculator",
   description:
     "What real estate agents charge in Brisbane and across Queensland: the typical 2.3% to 2.9% commission range, a calculator preset to the QLD rate, worked dollar examples, GST, how commission is structured, and how to negotiate in a deregulated market.",
   slug: "real-estate-commission-qld",

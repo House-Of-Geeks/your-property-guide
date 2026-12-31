@@ -14,7 +14,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How Much Does a Buyer's Agent Cost in Australia? (2026)",
+  title: "How Much Does a Buyer's Agent Cost in Australia? (2027)",
   description:
     "Buyer's agent fees in Australia: fixed fees vs percentage commissions, typical ranges by market, what's included, and when paying $10K to $25K is worth it.",
   slug: "buyers-agent-cost-australia",

@@ -17,7 +17,7 @@ const FRONTMATTER: CalculatorPageFrontmatter = {
   persona: "upgrading",
 };
 
-const META_TITLE = "Refinancing Calculator Australia 2026: Should I Refinance?";
+const META_TITLE = "Refinancing Calculator Australia 2027: Should I Refinance?";
 const META_DESCRIPTION = "Free Australian refinancing calculator. Work out monthly savings, break-even point and lifetime interest saved before you switch home loans. No sign-up.";
 
 export const metadata: Metadata = {

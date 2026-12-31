@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Renter's Rights in the ACT: Complete Guide for Canberra Tenants (2026)",
+  title: "Renter's Rights in the ACT: Complete Guide for Canberra Tenants (2027)",
   description:
     "ACT tenant rights: bond, rent increases (8 weeks notice, 12 months between), no-grounds eviction protections, pet rights, minimum standards, and ACAT dispute resolution.",
   slug: "renters-rights-act",
@@ -136,7 +136,7 @@ export default function RentersRightsACTPage() {
       <p className="lead">
         The ACT’s residential tenancy laws are governed by the Residential
         Tenancies Act 1997. The ACT has progressively strengthened tenant
-        protections, and as of 2026, it offers some of the strongest renter
+        protections, and as of 2027, it offers some of the strongest renter
         protections of any Australian jurisdiction.
       </p>
       <p>Key improvements in recent ACT reforms:</p>

@@ -32,7 +32,7 @@ const FRONTMATTER: CalculatorPageFrontmatter = {
   persona: "first-home",
 };
 
-const META_TITLE = "Help to Buy Calculator 2026: Eligibility, Price Caps & Repayments";
+const META_TITLE = "Help to Buy Calculator 2027: Eligibility, Price Caps & Repayments";
 const META_DESCRIPTION =
   "Free Help to Buy scheme calculator for Australia. Check the 2026–27 income limits and your state's price cap, see the government's 30% or 40% share, your loan and repayments, and compare with the 5% Deposit Scheme.";
 

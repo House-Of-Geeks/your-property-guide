@@ -31,7 +31,7 @@ import {
 } from "@/lib/data/home-guarantee";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Buyer Guide Australia: Grants, Schemes & Steps (2026)",
+  title: "First Home Buyer Guide Australia: Grants, Schemes & Steps (2027)",
   description:
     "Complete guide for Australian first home buyers: federal grants and schemes (FHBG, Family Home Guarantee), state grants by state, stamp duty concessions, and step-by-step buying advice.",
   slug: "first-home-buyer-guide",

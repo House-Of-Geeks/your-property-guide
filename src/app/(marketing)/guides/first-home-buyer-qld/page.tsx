@@ -28,7 +28,7 @@ const generalDuty = (price: number) => calculateStampDuty(price, "QLD", false, f
 const NEAR_CAP = GRANT_CAP - 1_000;
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Buyer Guide QLD: $30K Grant, Stamp Duty & Schemes (2026)",
+  title: "First Home Buyer Guide QLD: $30K Grant, Stamp Duty & Schemes (2027)",
   description:
     "Queensland first home buyer guide: $30,000 FHOG for new homes under $750K (locked in by the 2026-27 QLD Budget), zero stamp duty on new homes, federal schemes, and QLD buying tips.",
   slug: "first-home-buyer-qld",

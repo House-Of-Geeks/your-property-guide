@@ -18,7 +18,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How to Choose a Mortgage Broker in Australia (2026)",
+  title: "How to Choose a Mortgage Broker in Australia (2027)",
   description:
     "How to pick a mortgage broker who works for you, not their lender panel. The questions to ask, what 'best interests duty' actually means, how brokers are paid, and the red flags worth walking away from.",
   slug: "how-to-choose-a-mortgage-broker",

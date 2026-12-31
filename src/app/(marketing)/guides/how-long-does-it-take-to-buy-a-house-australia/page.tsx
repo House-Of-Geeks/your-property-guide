@@ -15,7 +15,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How Long Does It Take to Buy a House in Australia? Realistic 2026 Timelines",
+  title: "How Long Does It Take to Buy a House in Australia? Realistic 2027 Timelines",
   description:
     "From pre-approval to keys in hand, how long does buying a house in Australia really take? A realistic week-by-week breakdown with the typical delays that catch first-time buyers off guard.",
   slug: "how-long-does-it-take-to-buy-a-house-australia",

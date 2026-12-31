@@ -14,7 +14,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Granny Flat Guide NSW: Rules, Costs & Rental Returns (2026)",
+  title: "Granny Flat Guide NSW: Rules, Costs & Rental Returns (2027)",
   description:
     "Everything you need to know about building a granny flat in NSW: complying development rules, build costs, rental income, and how to maximise your return.",
   slug: "granny-flat-guide-nsw",

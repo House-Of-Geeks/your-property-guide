@@ -37,7 +37,7 @@ import {
 } from "@/lib/data/home-guarantee";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Guarantee 2026: Buy With a 5% Deposit, No LMI",
+  title: "First Home Guarantee 2027: Buy With a 5% Deposit, No LMI",
   description:
     "How the Australian Government 5% Deposit Scheme (the expanded First Home Guarantee) lets eligible first home buyers purchase with a 5% deposit and no Lenders Mortgage Insurance. The 2025 expansion, price caps, the Family Home Guarantee, and how it stacks with the FHOG.",
   slug: "first-home-guarantee",

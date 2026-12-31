@@ -20,7 +20,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How Much Can I Borrow? Home Loan Borrowing Power in Australia (2026)",
+  title: "How Much Can I Borrow? Home Loan Borrowing Power in Australia (2027)",
   description:
     "How lenders work out your borrowing power: income, living expenses, debts, dependants, deposit and the serviceability buffer. Why two banks give different numbers, and how to lift your capacity.",
   slug: "how-much-can-i-borrow-australia",

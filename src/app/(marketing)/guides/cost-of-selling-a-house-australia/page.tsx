@@ -20,7 +20,7 @@ import { COST_OF_SELLING_STATE, COST_OF_SELLING_STATES } from "@/lib/data/cost-o
 import { money, sellingCostTable } from "@/lib/data/selling-costs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "The Cost of Selling a House in Australia (2026): Every Fee Explained",
+  title: "The Cost of Selling a House in Australia (2027): Every Fee Explained",
   description:
     "Every cost of selling a house in Australia: agent commission, marketing, conveyancing, styling, repairs, auction and discharge fees, plus capital gains tax on an investment. With a worked example and where you can negotiate.",
   slug: "cost-of-selling-a-house-australia",

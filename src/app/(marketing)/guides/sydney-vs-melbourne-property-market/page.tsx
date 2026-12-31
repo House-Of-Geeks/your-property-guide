@@ -15,9 +15,9 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Sydney vs Melbourne Property Market: Which Should You Buy In? (2026)",
+  title: "Sydney vs Melbourne Property Market: Which Should You Buy In? (2027)",
   description:
-    "Sydney vs Melbourne in 2026: median prices, capital growth, rental yields, affordability, and lifestyle compared. The honest case for each market and who each suits.",
+    "Sydney vs Melbourne in 2027: median prices, capital growth, rental yields, affordability, and lifestyle compared. The honest case for each market and who each suits.",
   slug: "sydney-vs-melbourne-property-market",
   publishedAt: "2026-05-06",
   updatedAt: "2026-10-16",

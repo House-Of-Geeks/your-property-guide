@@ -25,7 +25,7 @@ const duty = (price: number) => calculateStampDuty(price, "NSW", false, false, f
 const firstHomeDuty = (price: number) => calculateStampDuty(price, "NSW", true, false, false).total;
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Buyer Guide NSW: Grants, Stamp Duty & Schemes (2026)",
+  title: "First Home Buyer Guide NSW: Grants, Stamp Duty & Schemes (2027)",
   description:
     "NSW first home buyer guide: $10,000 FHOG for new homes, stamp duty exemption up to $800K, concession to $1M, federal schemes, and step-by-step NSW buying advice.",
   slug: "first-home-buyer-nsw",

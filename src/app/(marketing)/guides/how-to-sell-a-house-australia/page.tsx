@@ -19,7 +19,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How to Sell a House in Australia (2026)",
+  title: "How to Sell a House in Australia (2027)",
   description:
     "A step-by-step guide to selling residential property in Australia: deciding when to sell, choosing the right agent, setting price, the auction vs private treaty decision, the campaign, contracts and settlement.",
   slug: "how-to-sell-a-house-australia",

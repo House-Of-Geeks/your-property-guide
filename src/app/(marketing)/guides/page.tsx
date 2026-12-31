@@ -16,13 +16,13 @@ export const metadata: Metadata = {
   // the page title must not repeat it (was double-branded in the SERP).
   title: "Property Guides for Buyers and Sellers",
   description:
-    "Free Australian property guides covering buying, investing, renting, selling, and moving. Plain-English, ungated, updated for 2026.",
+    "Free Australian property guides covering buying, investing, renting, selling, and moving. Plain-English, ungated, updated for 2027.",
   alternates: { canonical: `${SITE_URL}/guides` },
   openGraph: { ...DEFAULT_OG,
     url: `${SITE_URL}/guides`,
     title: `Property Guides | ${SITE_NAME}`,
     description:
-      "Free Australian property guides covering buying, investing, renting, selling, and moving. Plain-English, ungated, updated for 2026.",
+      "Free Australian property guides covering buying, investing, renting, selling, and moving. Plain-English, ungated, updated for 2027.",
     type: "website",
   },
 };
@@ -212,7 +212,7 @@ function FreeGuideCard({
           <GuideCover guide={guide} />
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-ink-muted">Free guide, 2026 edition</p>
+          <p className="text-sm font-semibold text-ink-muted">Free guide, 2027 edition</p>
           <h3 className="mt-1 text-lg sm:text-xl font-bold text-ink leading-snug tracking-[-0.01em]">{title}</h3>
           <p className="mt-2 text-[15px] text-ink-muted leading-relaxed">{body}</p>
         </div>

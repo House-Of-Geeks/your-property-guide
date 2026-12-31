@@ -19,7 +19,7 @@ export function GoodYieldTable() {
   if (rows.length === 0) return null;
   return (
     <>
-      <h2 id="good-yield">What is a good rental yield in 2026?</h2>
+      <h2 id="good-yield">What is a good rental yield in 2027?</h2>
       <p>
         One above the going rate for the place and the property type, so start
         from the medians. These are the median gross yields of the suburbs this

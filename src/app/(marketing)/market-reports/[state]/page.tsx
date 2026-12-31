@@ -20,7 +20,7 @@ import { BUTTON_PRIMARY, BUTTON_SECONDARY, Band, HeroLead, HeroTitle, PhotoHero 
 const STATE_SLUGS = ["qld", "nsw", "vic", "wa", "sa", "tas", "nt", "act"] as const;
 type StateSlug = (typeof STATE_SLUGS)[number];
 
-const CURRENT_YEAR = 2026;
+const CURRENT_YEAR = Number(new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", year: "numeric" }).format(new Date()));
 
 function isValidState(slug: string): slug is StateSlug {
   return (STATE_SLUGS as readonly string[]).includes(slug);

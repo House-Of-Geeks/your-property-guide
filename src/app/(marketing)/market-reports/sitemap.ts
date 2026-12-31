@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
 import { STATE_NAME } from "@/lib/best-suburbs-headlines";
 
+const CURRENT_YEAR = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", year: "numeric" }).format(new Date());
 const STATE_SLUGS = ["qld", "nsw", "vic", "wa", "sa", "tas", "nt", "act"] as const;
 
 // No lastModified: it used to be `new Date()` on every request, which makes
@@ -19,7 +20,7 @@ export function getMarketReportSitemapLinks(): MarketReportSitemapLink[] {
       const name = STATE_NAME[state.toUpperCase()] ?? state.toUpperCase();
       return {
         url: `${SITE_URL}/market-reports/${state}`,
-        title: `${name} Property Market Report 2026`,
+        title: `${name} Property Market Report ${CURRENT_YEAR}`,
       };
     }),
   ];

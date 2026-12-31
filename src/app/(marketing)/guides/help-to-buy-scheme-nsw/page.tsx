@@ -9,7 +9,7 @@ import { guideOgImages } from "@/lib/og/helpers";
 // src/lib/data/help-to-buy.ts (the scheme) and src/lib/data/help-to-buy-states.ts
 // (this state's grants, duty and scheme), rendered by HelpToBuyStateGuide.
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Help to Buy Scheme NSW (2026): Price Caps, Eligibility and Stamp Duty",
+  title: "Help to Buy Scheme NSW (2027): Price Caps, Eligibility and Stamp Duty",
   description:
     "Help to Buy in NSW for 2026–27: the $1.3 million and $800,000 price caps and where they apply, income limits, the First Home Buyers Assistance Scheme and $10,000 grant you can add, and lenders.",
   slug: "help-to-buy-scheme-nsw",

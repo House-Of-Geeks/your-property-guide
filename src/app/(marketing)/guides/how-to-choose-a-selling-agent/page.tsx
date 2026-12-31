@@ -15,7 +15,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How to Choose a Selling Agent in Australia (2026)",
+  title: "How to Choose a Selling Agent in Australia (2027)",
   description:
     "A practical guide to picking the right real estate agent to sell your home: how to interview, what questions to ask, the appraisal trap, fee structures, and how to negotiate the listing agreement.",
   slug: "how-to-choose-a-selling-agent",

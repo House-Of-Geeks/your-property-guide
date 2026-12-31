@@ -27,7 +27,7 @@ const NT = currentGrant("NT");
 const NT_ESTABLISHED = grantFor("NT", "2025-01-01", "established").version!;
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Owner Grant (FHOG) by State: 2026 Amounts & Eligibility",
+  title: "First Home Owner Grant (FHOG) by State: 2027 Amounts & Eligibility",
   description:
     "The First Home Owner Grant is a state grant, not federal. See FHOG amounts, price caps and eligibility for every state and territory, plus links to each state's detailed guide.",
   slug: "first-home-owner-grant-australia",

@@ -30,9 +30,9 @@ import { computePmFees, defaultPmFeesInput } from "@/lib/property-management-fee
 import { formatPriceFull } from "@/lib/utils/format";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Property Management Fees in Australia 2026: Rates by State",
+  title: "Property Management Fees in Australia 2027: Rates by State",
   description:
-    "Management fees by state for 2026 (5.8% NSW to 8.7% WA and Tasmania), letting fees, and renewal, inspection and statement charges where published.",
+    "Management fees by state for 2027 (5.8% NSW to 8.7% WA and Tasmania), letting fees, and renewal, inspection and statement charges where published.",
   slug: "property-management-fees-australia",
   publishedAt: "2026-05-06",
   updatedAt: "2026-10-28",
@@ -167,7 +167,7 @@ export default function PropertyManagementFeesGuide() {
         </p>
       </Callout>
 
-      <h2 id="by-state">Property management fees by state (2026)</h2>
+      <h2 id="by-state">Property management fees by state (2027)</h2>
       <p className="lead">
         The management fee is a percentage of the rent collected. The letting
         fee is charged in weeks of rent each time a new tenant is signed. The

@@ -18,9 +18,9 @@ import { GuideIntroNote } from "@/components/guide-book/GuideIntroNote";
 import { GuidePitch as Pitch } from "@/components/guide-book/GuidePitch";
 import { GUIDE_BOOKS, subtitleLine } from "@/lib/guide-books";
 
-const META_TITLE = "Buying a home: a free guide to buying property in Australia (2026)";
+const META_TITLE = "Buying a home: a free guide to buying property in Australia (2027)";
 const META_DESCRIPTION =
-  "A free 10-chapter guide to buying a home in Australia: your budget, 2026 schemes by state, inspections, how homes are sold, offers and settlement. Read online or download the PDF.";
+  "A free 10-chapter guide to buying a home in Australia: your budget, 2027 schemes by state, inspections, how homes are sold, offers and settlement. Read online or download the PDF.";
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -43,7 +43,7 @@ const FAQS = [
       "Yes. The guide is a free PDF and there's no charge for anything on Your Property Guide. Requesting it never passes your details to any agent, and we never sell them. If you later want a buyer's agent, that's a separate request with its own permission box; we're still building that network, so we'll tell you honestly whether we can introduce one. We don't introduce mortgage brokers.",
   },
   {
-    question: "Which first home buyer schemes apply in 2026?",
+    question: "Which first home buyer schemes apply in 2027?",
     answer:
       `The big ones: the Australian Government 5% Deposit Scheme (no place caps and no income test since ${HG_DATES.expanded}, with city price caps like ${fmtCap(HG_PRICE_CAPS.NSW.capital)} in Greater Sydney and ${fmtCap(HG_PRICE_CAPS.QLD.capital)} in Greater Brisbane), Help to Buy shared equity from 2% deposit, the First Home Super Saver scheme, plus state grants and stamp duty concessions that differ in every state. Chapter 3 has the full 2026 table.`,
   },
@@ -66,7 +66,7 @@ function GuidePitch() {
     <Pitch
       guide="buying"
       lines={[
-        "2026 schemes, grants and concessions, state by state",
+        "2027 schemes, grants and concessions, state by state",
         "What a lender may lend you, buffer included",
         "How price guides, auctions and off-market sales work",
         "A printable 12-week buying timeline",
@@ -94,7 +94,7 @@ export default function BuyingGuidePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "DigitalDocument",
-          name: `${GUIDE_BOOKS.buying.title} (2026 edition)`,
+          name: `${GUIDE_BOOKS.buying.title} (2027 edition)`,
           description: META_DESCRIPTION,
           url: `${SITE_URL}/buying-guide`,
           image: `${SITE_URL}${GUIDE_BOOKS.buying.cover}`,
@@ -153,7 +153,7 @@ export default function BuyingGuidePage() {
           }
         >
           <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.1em] text-primary sm:mb-5">
-            Free guide · 2026 edition
+            Free guide · 2027 edition
           </p>
           <HeroTitle>
             {`${GUIDE_BOOKS.buying.name}.`}

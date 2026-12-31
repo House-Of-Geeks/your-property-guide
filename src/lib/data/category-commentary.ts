@@ -147,7 +147,7 @@ export const CATEGORY_COMMENTARY: Record<RankingCategory, CategoryCommentary> = 
       "Cashflow-focused investors; rentvestors seeking properties that fund their own holding costs; SMSF investors where positive cashflow matters more than capital appreciation.",
     faqs: [
       {
-        question: "What's a 'good' rental yield in Australia in 2026?",
+        question: "What's a 'good' rental yield in Australia in 2027?",
         answer:
           "Capital city houses typically yield 2.5% to 4%, units 4% to 5.5%. Regional houses can yield 5% to 7%+. The 'good' threshold depends on holding costs (council rates, body corporate, insurance, management fees). Net yield after these costs is usually 1% to 1.5% lower than gross.",
       },

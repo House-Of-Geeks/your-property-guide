@@ -29,7 +29,7 @@ import {
 import { EXAMPLE_LOAN_RATE, computeHelpToBuy, defaultHtbInput } from "@/lib/help-to-buy-calc";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Shared Equity Schemes in Australia (2026): Help to Buy and Every State Scheme",
+  title: "Shared Equity Schemes in Australia (2027): Help to Buy and Every State Scheme",
   description:
     "Every shared equity scheme in Australia and whether it's open: Help to Buy, Queensland's Boost to Buy, WA's Keystart, SA's HomeStart and Tasmania's MyHome, plus the closed Victorian Homebuyer Fund and NSW Shared Equity Home Buyer Helper.",
   slug: "shared-equity-schemes-australia",

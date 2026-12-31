@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Renter's Rights in the Northern Territory: Complete Guide (2026)",
+  title: "Renter's Rights in the Northern Territory: Complete Guide (2027)",
   description:
     "NT tenant rights: bond rules, rent increases (30 days notice), tropical-climate urgent repairs, remote community housing, and NTCAT dispute resolution.",
   slug: "renters-rights-nt",

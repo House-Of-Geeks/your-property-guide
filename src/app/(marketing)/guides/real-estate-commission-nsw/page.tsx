@@ -21,8 +21,8 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { COMMISSION_PAA_FAQ } from "@/lib/data/commission-faqs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Real Estate Commission NSW 2026: Sydney Rates, Fees & Calculator",
-  h1: "Real Estate Commission NSW 2026: Sydney & NSW Rates, Fees & Calculator",
+  title: "Real Estate Commission NSW 2027: Sydney Rates, Fees & Calculator",
+  h1: "Real Estate Commission NSW 2027: Sydney & NSW Rates, Fees & Calculator",
   description:
     "What real estate agents charge in Sydney and across NSW: typical commission of 1.8% to 2.5% (around 2% is common), a calculator preset to the NSW rate, worked dollar examples by sale price, GST, what's included, and how to negotiate.",
   slug: "real-estate-commission-nsw",

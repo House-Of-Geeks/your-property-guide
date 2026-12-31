@@ -14,7 +14,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Property depreciation: how investors maximise tax deductions (2026)",
+  title: "Property depreciation: how investors maximise tax deductions (2027)",
   description:
     "Division 40 vs Division 43 explained, who can claim, the 2017 second-hand plant and equipment rule change, quantity surveyor reports, worked examples, and how to claim in your return.",
   slug: "property-depreciation-guide",

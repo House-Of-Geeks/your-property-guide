@@ -40,7 +40,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Renovation Cost in Australia (2026): Tables and Calculator",
+  title: "Renovation Cost in Australia (2027): Tables and Calculator",
   description:
     "Renovation costs in Australia at September 2026: kitchens, bathrooms, laundries, extensions and rebuilds by finish level, per m² by state, and a calculator.",
   slug: "renovation-cost-australia-2026",
@@ -228,7 +228,7 @@ export default function RenovationCostAustralia2026Page() {
       <p className="lead">{ROOM_ANSWERS.kitchen}</p>
       <p>
         Kitchens are the most popular single-room renovation in Australia and
-        the most variable on price. Three realistic tiers in 2026:
+        the most variable on price. Three realistic tiers in 2027:
       </p>
       <h3>Budget kitchen: $12,000 to $18,000</h3>
       <ul>
@@ -264,7 +264,7 @@ export default function RenovationCostAustralia2026Page() {
 
       <KeyFigure
         value="$25k–$45k"
-        label="Mid-range kitchen renovation, 2026 metro Australia"
+        label="Mid-range kitchen renovation, 2027 metro Australia"
         context="Excluding any structural changes"
       />
 
@@ -488,7 +488,7 @@ export default function RenovationCostAustralia2026Page() {
       <h2 id="what-adds-value">What actually adds value at sale</h2>
       <p>
         If your motivation is selling later for more, the ROI is consistently
-        disappointing. Approximate &quot;recover at sale&quot; ratios in 2026
+        disappointing. Approximate &quot;recover at sale&quot; ratios in 2027
         metro markets:
       </p>
       <ul>

@@ -37,13 +37,13 @@ const getCachedSummaries = unstable_cache(
 );
 
 export const metadata: Metadata = {
-  title: "Australian Property Market 2026 — City House Prices & Growth",
+  title: "Australian Property Market 2027 — City House Prices & Growth",
   description:
     "House prices and market data for every Australian capital: Sydney, Melbourne, Brisbane, Perth, Adelaide, Hobart, Canberra and Darwin. Suburb medians, growth and rankings from verified sales data.",
   alternates: { canonical: `${SITE_URL}/property-market` },
   openGraph: { ...DEFAULT_OG,
     url: `${SITE_URL}/property-market`,
-    title: "Australian Property Market 2026 — City House Prices & Growth",
+    title: "Australian Property Market 2027 — City House Prices & Growth",
     description:
       "House prices and market data for every Australian capital, from verified government sales data.",
     type: "website",

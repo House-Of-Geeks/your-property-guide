@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Renter's Rights in NSW: Complete Guide for Tenants (2026)",
+  title: "Renter's Rights in NSW: Complete Guide for Tenants (2027)",
   description:
     "Everything NSW tenants need to know: bond rules, rent increases, repairs, entry rights, ending a tenancy, and how to resolve disputes through NCAT.",
   slug: "renters-rights-nsw",

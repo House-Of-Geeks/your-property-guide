@@ -14,7 +14,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Real estate agent fees and commission in Australia (2026)",
+  title: "Real estate agent fees and commission in Australia (2027)",
   description:
     "What real estate agents charge across Australia: commission rates by state, what's included, marketing costs charged separately, fixed-fee alternatives, and how to negotiate.",
   slug: "real-estate-agent-fees-australia",

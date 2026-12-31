@@ -62,10 +62,10 @@ export const STAMP_DUTY_GUIDE_PUBLISHED = "2026-06-14";
 export const stampDutySlug = (state: AustralianState) => `stamp-duty-${state.toLowerCase()}`;
 /** The H1 and Article headline. */
 export const stampDutyTitle = (state: AustralianState) =>
-  `${ABBR[state]} Stamp Duty Calculator 2026: Rates, Concessions & First Home Buyers`;
+  `${ABBR[state]} Stamp Duty Calculator 2027: Rates, Concessions & First Home Buyers`;
 /** <title> and og:title: the short form, inside the 60-character budget before the " | Your Property Guide" suffix. */
 export const stampDutyMetaTitle = (state: AustralianState) =>
-  `${ABBR[state]} Stamp Duty Calculator 2026: Rates & First Home Buyers`;
+  `${ABBR[state]} Stamp Duty Calculator 2027: Rates & First Home Buyers`;
 
 /** One clause per state on first home buyers, used in the meta description and the state links. */
 export const FIRST_HOME_SUMMARY: Record<AustralianState, string> = {
@@ -344,7 +344,7 @@ function buildNSW(): StampDutyGuide {
         answer: `On Revenue NSW's 2026-27 rates, transfer duty on an $800,000 home is ${money(e8.owner)}, an effective rate of ${pct1((e8.owner / 800_000) * 100)}. Owner-occupiers and investors pay the same amount. An eligible first home buyer pays $0, because $800,000 is the top of the First Home Buyers Assistance Scheme exemption. A foreign buyer adds 9% surcharge purchaser duty, ${money(e8.foreign)}, on top.`,
       },
       {
-        question: "What are the stamp duty rates for NSW in 2026?",
+        question: "What are the stamp duty rates for NSW in 2027?",
         answer: `Revenue NSW indexes the thresholds each 1 July. For 2026-27, duty is $1.25 per $100 up to $18,000, rising in steps to $11,602 plus $4.50 per $100 over $387,000 for a home between $387,001 and $1,290,000, then $5.50 per $100 above that and $7.00 per $100 over $3,870,000. On a $750,000 home that comes to ${money(e75.owner)}. The full table is on this page.`,
       },
       {

@@ -19,7 +19,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Capital growth vs cash flow: how Australian property investors actually choose (2026)",
+  title: "Capital growth vs cash flow: how Australian property investors actually choose (2027)",
   description:
     "The investor decision that gets oversimplified into one sentence. What capital growth and cash flow really mean for an Australian property portfolio, how to model the trade-off, and which strategy fits which life stage.",
   slug: "capital-growth-vs-cash-flow-australia",
@@ -86,7 +86,7 @@ const FAQS: FaqItem[] = [
       "Rarely in metro Australia. Yields and growth are inversely correlated: inner-metro Sydney units yield 3 to 4 per cent gross but have historically grown at 5 per cent plus annually; regional Queensland houses yield 6 to 7 per cent gross but grow more slowly. Properties that deliver both at once usually have a specific structural reason (recent rezoning, infrastructure announcement, dual-occupancy potential not yet priced in) and they don't stay both for long. The market typically capitalises one or the other into the price within 12 to 24 months.",
   },
   {
-    question: "What's the typical gross yield range for Australian investment property in 2026?",
+    question: "What's the typical gross yield range for Australian investment property in 2027?",
     answer:
       "Gross yield (annual rent divided by purchase price) typically falls in the 3 to 6 per cent range for residential investment property. Inner-metro Sydney and Melbourne units sit at 3 to 4 per cent. Inner-metro houses sit at 2.5 to 3.5 per cent (very growth-focused). Middle-ring metro is 3.5 to 4.5 per cent. Outer-metro houses and regional centres reach 5 to 6.5 per cent. Above 7 per cent gross is usually mining-town, very remote, or specialty (NDIS / co-living) territory and carries non-price risks that the yield is compensating for.",
   },

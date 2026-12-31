@@ -11,11 +11,11 @@ export function getPropertyMarketSitemapLinks(): PropertyMarketSitemapLink[] {
   return [
     {
       url: `${SITE_URL}/property-market`,
-      title: "Australian Property Market 2026: City House Prices and Growth",
+      title: "Australian Property Market 2027: City House Prices and Growth",
     },
     ...CAPITAL_CITIES.map((city) => ({
       url: `${SITE_URL}/property-market/${city.slug}`,
-      title: `${city.name} House Prices & Property Market 2026: Median, Growth, Suburbs`,
+      title: `${city.name} House Prices & Property Market 2027: Median, Growth, Suburbs`,
     })),
   ];
 }

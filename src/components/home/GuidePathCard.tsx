@@ -35,7 +35,7 @@ const PATHS = {
     title: GUIDE_BOOKS.buying.name,
     tagline: GUIDE_BOOKS.buying.summary,
     bullets: [
-      "2026 schemes state by state, worth tens of thousands",
+      "2027 schemes state by state, worth tens of thousands",
       "What lenders will actually approve, buffer included",
       "How homes are marketed and sold, from price guides to auctions",
       "Printable 12-week buying timeline",
@@ -123,7 +123,7 @@ export function GuidePathCard() {
           </div>
           <div className="pb-1">
             {/* Badge sits in the text column's flow, not pinned to the
-                band's corner: pinned, it overlapped "2026 edition" and the
+                band's corner: pinned, it overlapped "2027 edition" and the
                 title whenever the title wrapped to three lines (cards under
                 about 400px wide: phones and 1024px laptops). */}
             <div className="mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
@@ -131,7 +131,7 @@ export function GuidePathCard() {
                 Free PDF
               </span>
               <p className="text-[13px] text-white/70 font-sans font-medium">
-                2026 edition
+                2027 edition
               </p>
             </div>
             <p className="font-display text-white text-xl sm:text-[22px] leading-[1.18] tracking-tight">

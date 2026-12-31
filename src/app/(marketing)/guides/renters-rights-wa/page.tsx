@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Renter's Rights in Western Australia: Complete Guide (2026)",
+  title: "Renter's Rights in Western Australia: Complete Guide (2027)",
   description:
     "WA tenant rights: bond, rent increases, repairs, entry rights, and ending a tenancy under the Residential Tenancies Act 1987, plus how disputes work in WA without a tribunal.",
   slug: "renters-rights-wa",

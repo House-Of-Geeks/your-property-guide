@@ -28,7 +28,7 @@ const NEXT_GRANT = grantFor("TAS", "2027-07-01", "new").version?.amount ?? 0;
 const duty = (price: number) => calculateStampDuty(price, "TAS", true, false, false).total;
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Buyer Guide Tasmania: Grants, Stamp Duty & Schemes (2026)",
+  title: "First Home Buyer Guide Tasmania: Grants, Stamp Duty & Schemes (2027)",
   description:
     "Tasmania first home buyer guide: the $20,000 First Home Owner Grant on new homes for 2026-27, why the established-home stamp duty exemption ended on 30 June 2026, federal schemes, and Tasmania's prices.",
   slug: "first-home-buyer-tas",

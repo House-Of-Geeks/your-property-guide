@@ -14,7 +14,7 @@ import {
 } from "@/lib/negative-gearing-calc";
 
 const FRONTMATTER: CalculatorPageFrontmatter = {
-  title: "Negative gearing calculator: your weekly cost after tax (2026)",
+  title: "Negative gearing calculator: your weekly cost after tax (2027)",
   description:
     "Rent in, costs and interest out, depreciation as a deduction, and the tax saving at your 2026–27 marginal rate: what an investment property really costs you each week, and what changes from 1 July 2027.",
   slug: "negative-gearing-calculator",
@@ -25,7 +25,7 @@ const FRONTMATTER: CalculatorPageFrontmatter = {
   persona: "investing",
 };
 
-const META_TITLE = "Negative Gearing Calculator: Weekly Cost After Tax (2026)";
+const META_TITLE = "Negative Gearing Calculator: Weekly Cost After Tax (2027)";
 const META_DESCRIPTION =
   "Free negative gearing calculator on the ATO's 2026–27 tax rates. Your rental loss, tax saving and weekly cost after tax, and what the 1 July 2027 change means.";
 

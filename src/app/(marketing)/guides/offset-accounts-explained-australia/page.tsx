@@ -21,7 +21,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Offset accounts explained: how they work, what they save, and when they don't (2026)",
+  title: "Offset accounts explained: how they work, what they save, and when they don't (2027)",
   description:
     "The mortgage feature most Australians use wrong. What an offset account actually does, how it saves interest mechanically, when it's worth the package fee, redraw vs offset, and how to use it as a deposit-builder for the next purchase.",
   slug: "offset-accounts-explained-australia",
@@ -256,7 +256,7 @@ export default function OffsetAccountsExplainedPage() {
 
       <h2 id="vs-savings">Offset vs a high-interest savings account</h2>
       <p>
-        High-interest savings accounts (HISAs) in 2026 typically offer
+        High-interest savings accounts (HISAs) in 2027 typically offer
         4 to 4.75 per cent on balances up to $250,000, conditional on
         monthly deposit and withdrawal rules. Sounds competitive with
         a 6.5 per cent loan saving. It isn&rsquo;t, once you tax it.

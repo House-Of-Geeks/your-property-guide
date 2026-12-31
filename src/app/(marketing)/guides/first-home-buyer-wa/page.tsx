@@ -28,7 +28,7 @@ const firstHomeDuty = (price: number) => calculateStampDuty(price, "WA", true, f
 const RATE = `$${WA_FIRST_HOME.ratePer100.toFixed(2)}`;
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Buyer Guide WA: $10K Grant, Stamp Duty & Schemes (2026)",
+  title: "First Home Buyer Guide WA: $10K Grant, Stamp Duty & Schemes (2027)",
   description:
     "Western Australia first home buyer guide: the $10,000 FHOG on new homes (cap $800K in Perth and the south), no stamp duty to $600K and a concessional rate to $800K, federal schemes, and Keystart loans.",
   slug: "first-home-buyer-wa",

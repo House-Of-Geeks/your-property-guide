@@ -56,7 +56,7 @@ export function GuideBandSwitcher() {
           </span>
           <span className="w-12 h-px bg-white/20" aria-hidden="true" />
           <span className="text-[13px] text-white/75 font-sans font-medium">
-            Free PDF · 2026 edition
+            Free PDF · 2027 edition
           </span>
         </div>
 
