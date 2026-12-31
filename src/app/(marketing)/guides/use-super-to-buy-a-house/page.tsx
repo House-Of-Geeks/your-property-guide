@@ -28,7 +28,7 @@ import {
 import { EXAMPLE_BANK_RATE, computeFhss, defaultFhssInput } from "@/lib/fhss-calc";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Can I Use My Super to Buy a House? What You Can and Can't Do (2026)",
+  title: "Can I Use My Super to Buy a House? What You Can and Can't Do (2027)",
   description:
     "Mostly no, with one exception: the First Home Super Saver scheme lets first home buyers withdraw up to $50,000 of voluntary contributions plus earnings for a deposit. What it adds, why employer super can't be used, early release, SMSFs and paying off a mortgage.",
   slug: "use-super-to-buy-a-house",

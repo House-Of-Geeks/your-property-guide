@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Granny Flat Guide Queensland: Rules, Costs & Investment Returns (2026)",
+  title: "Granny Flat Guide Queensland: Rules, Costs & Investment Returns (2027)",
   description:
     "Building a secondary dwelling in Queensland: planning rules, Brisbane City Council requirements, costs, and rental returns in QLD's tight rental market.",
   slug: "granny-flat-guide-qld",

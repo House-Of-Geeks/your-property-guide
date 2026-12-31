@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Renter's Rights in Tasmania: Complete Guide for Tenants (2026)",
+  title: "Renter's Rights in Tasmania: Complete Guide for Tenants (2027)",
   description:
     "Tasmania tenant rights: bond rules, rent increases (12-month minimum, 60 days notice), inspections, repairs, ending a tenancy, and CBOS / Magistrates Court dispute resolution.",
   slug: "renters-rights-tas",

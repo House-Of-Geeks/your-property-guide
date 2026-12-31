@@ -16,7 +16,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Cooling-Off Period in Victoria (2026)",
+  title: "Cooling-Off Period in Victoria (2027)",
   description:
     "The Victorian cooling-off period explained: how long you have, when it applies (and when it doesn't), the penalty if you withdraw, and how it interacts with auctions and Section 32 statements.",
   slug: "cooling-off-period-vic",

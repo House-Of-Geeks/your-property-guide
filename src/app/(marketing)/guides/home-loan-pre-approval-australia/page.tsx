@@ -20,7 +20,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Home Loan Pre-approval in Australia (2026)",
+  title: "Home Loan Pre-approval in Australia (2027)",
   description:
     "What home loan pre-approval actually means, how to get it, how long it lasts, and the difference between conditional pre-approval and formal approval. Plain English, no bank jargon.",
   slug: "home-loan-pre-approval-australia",

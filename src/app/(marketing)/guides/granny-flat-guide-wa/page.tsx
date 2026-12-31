@@ -14,7 +14,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Granny Flat Guide Western Australia: Rules, Costs & Approvals (2026)",
+  title: "Granny Flat Guide Western Australia: Rules, Costs & Approvals (2027)",
   description:
     "Building a granny flat (ancillary dwelling) in WA: R-Codes, lot sizes, building permit process, owner-occupier rules, costs $80K to $200K, and Perth rental demand.",
   slug: "granny-flat-guide-wa",

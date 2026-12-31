@@ -20,7 +20,7 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { HG_MOVE_IN_MONTHS, HG_NO_OWNERSHIP_YEARS, HG_SOURCES } from "@/lib/data/home-guarantee";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Rentvesting in Australia: A Practical Guide (2026)",
+  title: "Rentvesting in Australia: A Practical Guide (2027)",
   description:
     "Rent where you want to live, buy where it makes financial sense. How rentvesting actually works in Australia, the maths, the tax position, the first home buyer scheme trade-off, and when it's the right call.",
   slug: "rentvesting-australia",

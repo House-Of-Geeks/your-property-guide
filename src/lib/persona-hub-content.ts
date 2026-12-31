@@ -72,11 +72,11 @@ export interface PersonaHubContent {
 // buyer" (12,100/mo), "first home buyer scheme" (9,900/mo).
 
 const FIRST_HOME: PersonaHubContent = {
-  metaTitle: "First Home Buyer Australia 2026: Grants, Schemes, Deposit & Stamp Duty",
+  metaTitle: "First Home Buyer Australia 2027: Grants, Schemes, Deposit & Stamp Duty",
   metaDescription:
     "Plain-English guide for first home buyers in Australia. Federal grants and schemes, stamp duty concessions by state, deposit math, LMI, and what banks actually approve. Free, no sign-up.",
   deepDive: {
-    eyebrow: "First home buying in Australia, in 2026",
+    eyebrow: "First home buying in Australia, in 2027",
     heading: "The schemes, the deposit, the *stamp duty*.",
     paragraphs: [
       "Buying a first home in Australia is mostly three problems running in parallel: how much deposit you actually need, which federal or state schemes you qualify for, and how much stamp duty you can avoid paying. Get those three right and the rest is paperwork.",
@@ -141,11 +141,11 @@ const FIRST_HOME: PersonaHubContent = {
 // at $10 CPC).  Low volume, very high commercial intent.
 
 const SELLING: PersonaHubContent = {
-  metaTitle: "Selling Your House in Australia 2026: Appraisal, Fees, Auction or Private Sale",
+  metaTitle: "Selling Your House in Australia 2027: Appraisal, Fees, Auction or Private Sale",
   metaDescription:
     "What goes into a real appraisal, how agent fees actually work, auction versus private treaty, and what to ask before you sign a listing agreement. Free, no sign-up.",
   deepDive: {
-    eyebrow: "Selling property in Australia, in 2026",
+    eyebrow: "Selling property in Australia, in 2027",
     heading: "The appraisal, the agent, the *negotiation*.",
     paragraphs: [
       "Selling a home in Australia is usually framed as a marketing decision (which agency to list with, how big the campaign should be). That's the wrong framing. The number that ends up on the contract is set in the negotiation between buyer and agent, not in the brochure. The right agent is worth more than every glossy flyer combined.",
@@ -208,11 +208,11 @@ const SELLING: PersonaHubContent = {
 // (1,900/mo, $6 CPC).  High CPC = high lead value.
 
 const INVESTING: PersonaHubContent = {
-  metaTitle: "Property Investment Australia 2026: Yield, Growth, Tax, Negative Gearing",
+  metaTitle: "Property Investment Australia 2027: Yield, Growth, Tax, Negative Gearing",
   metaDescription:
     "Investor-grade suburb data, rental yield and CGT calculators, depreciation explainers and negative gearing math. The numbers a buyer's agent would charge $5,000 to run, free.",
   deepDive: {
-    eyebrow: "Investing in Australian property, in 2026",
+    eyebrow: "Investing in Australian property, in 2027",
     heading: "Yield, growth, and the *holding cost* most investors miss.",
     paragraphs: [
       "Investment-grade property is decided on three numbers: gross rental yield, the capital growth thesis, and the after-tax holding cost. Most 'hot suburb' tips you'll read fail at least one of them. The point of this hub is to give you the same numbers and frameworks a buyer's agent uses, free.",
@@ -280,7 +280,7 @@ const UPGRADING: PersonaHubContent = {
   metaDescription:
     "Sell first, buy first, or use bridging finance. The three ways to manage two transactions at once, with the cost and risk trade-offs spelled out. Free, no sign-up.",
   deepDive: {
-    eyebrow: "Moving from one home to another, in 2026",
+    eyebrow: "Moving from one home to another, in 2027",
     heading: "Sell first, buy first, or *bridge*.",
     paragraphs: [
       "Upgrading or downsizing means two transactions need to talk to each other. The three viable paths are: sell first (cleanest financially, hardest on logistics), buy first (cleanest on logistics, riskiest financially), or use bridging finance (most expensive, sometimes the only option). The right call depends on your equity position, your timing, and how patient your next mortgage will be.",

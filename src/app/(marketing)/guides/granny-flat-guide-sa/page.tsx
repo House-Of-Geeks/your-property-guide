@@ -14,7 +14,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Granny Flat Guide South Australia: Rules, Costs & Planning (2026)",
+  title: "Granny Flat Guide South Australia: Rules, Costs & Planning (2027)",
   description:
     "Building a secondary dwelling in SA: Planning and Design Code, complying development pathway, lot sizes, costs $100K to $180K, owner-occupier rule, and PlanSA portal.",
   slug: "granny-flat-guide-sa",

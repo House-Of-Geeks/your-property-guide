@@ -18,7 +18,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "23 Questions to Ask a Real Estate Agent Before You List (2026)",
+  title: "23 Questions to Ask a Real Estate Agent Before You List (2027)",
   description:
     "The questions to ask a real estate agent when selling: comparable sales, sale method, commission and marketing costs, the agency agreement, buyer qualification and what happens if it doesn't sell — with what a good answer sounds like versus an evasive one.",
   slug: "questions-to-ask-a-real-estate-agent",

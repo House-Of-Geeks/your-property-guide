@@ -28,7 +28,7 @@ const investorDuty = (price: number) => calculateStampDuty(price, "VIC", false, 
 const firstHomeDuty = (price: number) => calculateStampDuty(price, "VIC", true, false, false).total;
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Buyer Guide VIC: Grants, Stamp Duty & Schemes (2026)",
+  title: "First Home Buyer Guide VIC: Grants, Stamp Duty & Schemes (2027)",
   description:
     "Victoria first home buyer guide: the $10,000 FHOG on new homes, stamp duty exemption up to $600K and concession to $750K, Help to Buy and federal schemes, and VIC buying tips.",
   slug: "first-home-buyer-vic",

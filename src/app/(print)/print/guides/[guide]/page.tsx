@@ -14,6 +14,7 @@ import { GUIDE_BOOKS, type GuideBookId } from "@/lib/guide-books";
 // public/downloads (the PDFs) and screenshots the cover for
 // public/images/guide. ?cover=1 shows the cover alone, for that screenshot.
 
+const CURRENT_YEAR = new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Sydney", year: "numeric" }).format(new Date());
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -135,7 +136,7 @@ export default async function PrintGuidePage({
               as to its accuracy or completeness, and no liability is accepted for any loss arising from reliance on it.
             </div>
             <div className="mt-8 text-[12px] text-ink-muted">
-              © Profit Geeks 2026. All rights reserved. yourpropertyguide.com.au · {book.title} · 2026 edition
+              © Profit Geeks {CURRENT_YEAR}. All rights reserved. yourpropertyguide.com.au · {book.title} · 2026 edition
             </div>
           </section>
         </div>

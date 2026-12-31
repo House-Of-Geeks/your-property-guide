@@ -19,7 +19,7 @@ import { TAX_RATES_SOURCE, computeNegativeGearing, defaultNegativeGearingInput }
 import { TAX_REFORM_SOURCES } from "@/lib/data/tax-reform-2027";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Negative gearing in Australia: how it works (2026)",
+  title: "Negative gearing in Australia: how it works (2027)",
   description:
     "How negative gearing works, what's deductible and what isn't, the depreciation overlay, the CGT connection, the risks, and what changes from 1 July 2027 under the law passed in June 2026.",
   slug: "negative-gearing-australia",

@@ -18,7 +18,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "The Best Time to Sell a House in Australia (2026)",
+  title: "The Best Time to Sell a House in Australia (2027)",
   description:
     "When to sell a house in Australia: why spring and early autumn draw the most buyers, the case for selling in winter, why your suburb matters more than the month, and how interest rates and preparation beat timing the calendar.",
   slug: "best-time-to-sell-a-house-australia",

@@ -18,7 +18,7 @@ import { EXAMPLE_BRIDGING_RATE, computeBridging, defaultBridgingInput } from "@/
 import { SHORT_TERM, depositBondFee } from "@/lib/deposit-bond";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Alternatives to a Bridging Loan in Australia: What Costs Less (2026)",
+  title: "Alternatives to a Bridging Loan in Australia: What Costs Less (2027)",
   description:
     "Selling first and renting, subject-to-sale offers, longer settlements, deposit bonds and using your equity, compared on cost and risk against a bridging loan, with what each costs on the same move.",
   slug: "bridging-loan-alternatives",

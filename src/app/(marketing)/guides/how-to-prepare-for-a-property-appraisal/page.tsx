@@ -19,7 +19,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How to Prepare for a Property Appraisal (2026): What Agents Look For",
+  title: "How to Prepare for a Property Appraisal (2027): What Agents Look For",
   description:
     "How to prepare for a property appraisal: what agents assess in the walkthrough, what to clean and fix beforehand, the paperwork to have ready, how to spot an inflated appraisal, and the difference between an appraisal and a bank valuation.",
   slug: "how-to-prepare-for-a-property-appraisal",

@@ -14,7 +14,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Granny Flat Guide Victoria: Rules, Costs & Approvals (2026)",
+  title: "Granny Flat Guide Victoria: Rules, Costs & Approvals (2027)",
   description:
     "Building a small second dwelling (granny flat) in Victoria: when you still need a planning permit, ResCode, overlays, council rules, costs and rental returns.",
   slug: "granny-flat-guide-vic",

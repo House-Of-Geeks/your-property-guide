@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Buying property in an SMSF: complete guide (2026)",
+  title: "Buying property in an SMSF: complete guide (2027)",
   description:
     "How SMSFs invest in property: the sole purpose test, residential vs commercial rules, LRBA borrowing, costs, tax advantages including 0% in pension phase, and the risks.",
   slug: "smsf-property-guide",

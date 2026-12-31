@@ -19,7 +19,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Capital growth vs cash flow: how Australian property investors actually choose (2026)",
+  title: "Capital growth vs cash flow: how Australian property investors actually choose (2027)",
   description:
     "The investor decision that gets oversimplified into one sentence. What capital growth and cash flow really mean for an Australian property portfolio, how to model the trade-off, and which strategy fits which life stage.",
   slug: "capital-growth-vs-cash-flow-australia",

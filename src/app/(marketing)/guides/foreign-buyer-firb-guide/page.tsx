@@ -28,7 +28,7 @@ const DUTY_1M = SURCHARGE_STATES.map((st) => standardDuty(st, 1_000_000));
 const capitalise = (t: string) => t.replace(/\b([a-z])/g, (m) => m.toUpperCase());
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Buying property in Australia as a foreign buyer: complete FIRB guide (2026)",
+  title: "Buying property in Australia as a foreign buyer: complete FIRB guide (2027)",
   description:
     "Who counts as a foreign buyer, what properties you can purchase, FIRB application process and fees, state-by-state foreign-buyer surcharges, and tax implications.",
   slug: "foreign-buyer-firb-guide",

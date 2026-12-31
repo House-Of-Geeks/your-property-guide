@@ -16,9 +16,9 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { HG_DATES, HG_PREAPPROVAL_DAYS } from "@/lib/data/home-guarantee";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "10 First Home Buyer Mistakes to Avoid (and How to Fix Them), Australia 2026",
+  title: "10 First Home Buyer Mistakes to Avoid (and How to Fix Them), Australia 2027",
   description:
-    "The 10 most expensive mistakes Australian first home buyers make in 2026, from over-stretching on a deposit to skipping building inspections. Each mistake explained with the simple fix.",
+    "The 10 most expensive mistakes Australian first home buyers make in 2027, from over-stretching on a deposit to skipping building inspections. Each mistake explained with the simple fix.",
   slug: "first-home-buyer-mistakes-to-avoid",
   publishedAt: "2026-05-06",
   updatedAt: "2026-10-16",

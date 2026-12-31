@@ -31,7 +31,7 @@ import {
 import { BRIDGING_LENDERS, BRIDGING_LENDERS_CHECKED_ON, PUBLISHED_CAPITALISED_RATES } from "@/lib/data/bridging-lenders";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Bridging Loans Australia: How They Work, What They Cost & the Risks (2026)",
+  title: "Bridging Loans Australia: How They Work, What They Cost & the Risks (2027)",
   description:
     "How a bridging loan works when you buy before you sell: peak debt and end debt, what the interest costs in dollars, how much equity you need, what happens if your home doesn't sell, and the cheaper alternatives.",
   slug: "bridging-loans-guide",

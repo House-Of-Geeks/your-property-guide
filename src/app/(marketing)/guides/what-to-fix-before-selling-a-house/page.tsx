@@ -18,7 +18,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "What to Fix Before Selling a House (2026): What Pays, What Doesn't",
+  title: "What to Fix Before Selling a House (2027): What Pays, What Doesn't",
   description:
     "The repairs that return money when selling a house in Australia and the renovations that never do: the buyer-turnoff list, what building inspectors flag, cosmetic wins under $5,000, the over-capitalisation trap, and when to sell as-is.",
   slug: "what-to-fix-before-selling-a-house",

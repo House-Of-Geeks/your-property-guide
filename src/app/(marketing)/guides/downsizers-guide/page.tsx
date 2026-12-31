@@ -14,7 +14,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Downsizer's guide to Australian property: super contributions and concessions (2026)",
+  title: "Downsizer's guide to Australian property: super contributions and concessions (2027)",
   description:
     "How the $300,000 downsizer super contribution works, stamp duty concessions, retirement village contracts, CGT, Centrelink implications, and practical considerations.",
   slug: "downsizers-guide",

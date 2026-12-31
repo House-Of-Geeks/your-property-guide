@@ -20,7 +20,7 @@ const FRONTMATTER: CalculatorPageFrontmatter = {
 // Title and description tuned for the search intent that brings traffic
 // here ("mortgage calculator", "home loan repayments"), not just the
 // product name. H1 (FRONTMATTER.title) stays clean.
-const META_TITLE = "Australian Mortgage Calculator 2026: Repayments & Interest";
+const META_TITLE = "Australian Mortgage Calculator 2027: Repayments & Interest";
 const META_DESCRIPTION = "Free Australian mortgage calculator. Estimate weekly, fortnightly or monthly home-loan repayments, total interest paid, and view a full amortisation schedule. No sign-up.";
 
 export const metadata: Metadata = {

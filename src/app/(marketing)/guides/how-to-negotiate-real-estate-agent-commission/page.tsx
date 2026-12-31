@@ -18,7 +18,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How to Negotiate Real Estate Agent Commission in Australia (2026)",
+  title: "How to Negotiate Real Estate Agent Commission in Australia (2027)",
   description:
     "Agent commission is not set by law anywhere in Australia, every rate is an opening offer. Average commission by state, what's actually negotiable, tiered structures, word-for-word scripts, and when a cheap agent costs more than they save.",
   slug: "how-to-negotiate-real-estate-agent-commission",

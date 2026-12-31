@@ -21,7 +21,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Offset accounts explained: how they work, what they save, and when they don't (2026)",
+  title: "Offset accounts explained: how they work, what they save, and when they don't (2027)",
   description:
     "The mortgage feature most Australians use wrong. What an offset account actually does, how it saves interest mechanically, when it's worth the package fee, redraw vs offset, and how to use it as a deposit-builder for the next purchase.",
   slug: "offset-accounts-explained-australia",

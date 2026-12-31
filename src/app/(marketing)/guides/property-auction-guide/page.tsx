@@ -17,7 +17,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Property auctions in Australia: how to bid and how to sell (2026)",
+  title: "Property auctions in Australia: how to bid and how to sell (2027)",
   description:
     "How auctions actually work in Australia. The reserve price, vendor bids, what 'passed in' means, why finance must be unconditional before auction day, and bidding strategies that don't lose you money.",
   slug: "property-auction-guide",

@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Renter's Rights in the ACT: Complete Guide for Canberra Tenants (2026)",
+  title: "Renter's Rights in the ACT: Complete Guide for Canberra Tenants (2027)",
   description:
     "ACT tenant rights: bond, rent increases (8 weeks notice, 12 months between), no-grounds eviction protections, pet rights, minimum standards, and ACAT dispute resolution.",
   slug: "renters-rights-act",

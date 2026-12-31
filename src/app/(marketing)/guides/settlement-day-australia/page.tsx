@@ -21,7 +21,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "What happens on settlement day in Australia (2026 walkthrough)",
+  title: "What happens on settlement day in Australia (2027 walkthrough)",
   description:
     "Settlement day in plain English: who does what, the order things happen, what can delay it, the final inspection, the funds flow and when you actually get the keys. State-by-state notes for NSW, VIC, QLD, WA, SA, TAS, ACT and NT.",
   slug: "settlement-day-australia",

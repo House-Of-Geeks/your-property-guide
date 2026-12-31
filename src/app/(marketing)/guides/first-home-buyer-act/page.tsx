@@ -27,7 +27,7 @@ const PREVIOUS_LIMIT = PREVIOUS.method.type === "flat-reduction" ? PREVIOUS.meth
 const ownerDuty = (price: number) => calculateStampDuty(price, "ACT", false, false, false).total;
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Buyer Guide ACT: Schemes, Stamp Duty & Canberra Property (2026)",
+  title: "First Home Buyer Guide ACT: Schemes, Stamp Duty & Canberra Property (2027)",
   description:
     "ACT first home buyer guide: no FHOG, but no stamp duty at any price under the Home Buyer Concession Scheme from 1 July 2026 (no income test), the $1 million 5% Deposit Scheme cap, and how leasehold land works.",
   slug: "first-home-buyer-act",

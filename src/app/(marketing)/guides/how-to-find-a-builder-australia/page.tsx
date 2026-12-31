@@ -17,7 +17,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How to Find a Builder in Australia (2026)",
+  title: "How to Find a Builder in Australia (2027)",
   description:
     "How to shortlist, vet, and engage a residential builder for renovations and new builds in Australia. Licences, insurance, contracts, references, and the red flags worth walking away from.",
   slug: "how-to-find-a-builder-australia",

@@ -17,7 +17,7 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { HG_DATES } from "@/lib/data/home-guarantee";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Best Time to Buy Property in Australia: Seasons, Cycles, and Market Signals (2026)",
+  title: "Best Time to Buy Property in Australia: Seasons, Cycles, and Market Signals (2027)",
   description:
     "When is the best time to buy property in Australia? The honest answer covers seasonal patterns (winter softness), the rate cycle, life stage, and why 'time in market' usually beats 'timing the market'.",
   slug: "best-time-to-buy-property-australia",

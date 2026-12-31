@@ -29,7 +29,7 @@ const ownerOccupierDuty = (price: number, state: "QLD" | "NSW") =>
   calculateStampDuty(price, state, false, false, false).total;
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How to buy property in Australia: the complete step-by-step guide (2026)",
+  title: "How to buy property in Australia: the complete step-by-step guide (2027)",
   description:
     "Everything you need to know about buying property in Australia. From assessing your finances and researching suburbs through to inspections, exchange, and settlement.",
   slug: "buying-property-australia",

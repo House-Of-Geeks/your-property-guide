@@ -21,7 +21,7 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { HG_DATES, HG_MIN_DEPOSIT_PCT, HG_NO_OWNERSHIP_YEARS, HG_PREAPPROVAL_DAYS } from "@/lib/data/home-guarantee";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "How Much Deposit Do You Need to Buy a House in Australia? (2026)",
+  title: "How Much Deposit Do You Need to Buy a House in Australia? (2027)",
   description:
     "The full breakdown of house deposit requirements in Australia: 5% with LMI, 10% standard, 20% to skip LMI. Includes worked examples, government schemes, and a practical roadmap.",
   slug: "how-much-deposit-to-buy-a-house",

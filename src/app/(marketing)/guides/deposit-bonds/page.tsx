@@ -24,7 +24,7 @@ import {
 } from "@/lib/deposit-bond";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Deposit Bonds Australia: How They Work, What They Cost & the Risks (2026)",
+  title: "Deposit Bonds Australia: How They Work, What They Cost & the Risks (2027)",
   description:
     "What a deposit bond is, what it costs, who issues them, when a seller can refuse one, how they work at auction, and how a bond fits when you buy your next home before selling the current one.",
   slug: "deposit-bonds",

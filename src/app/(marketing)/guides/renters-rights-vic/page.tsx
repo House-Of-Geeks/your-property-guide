@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Renter's Rights in Victoria: Complete Guide (2026)",
+  title: "Renter's Rights in Victoria: Complete Guide (2027)",
   description:
     "Victoria's renter rights: no-grounds evictions abolished, pet ownership, modification rights, bond rules, rent increases, and VCAT disputes.",
   slug: "renters-rights-vic",

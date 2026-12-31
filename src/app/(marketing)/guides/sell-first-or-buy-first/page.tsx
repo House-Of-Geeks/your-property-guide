@@ -24,7 +24,7 @@ import {
 import type { AustralianState } from "@/lib/utils/stamp-duty";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Sell First or Buy First? The Australian Mover's Decision Guide (2026)",
+  title: "Sell First or Buy First? The Australian Mover's Decision Guide (2027)",
   description:
     "When you're moving home, do you sell first or buy first? Walk through the trade-offs, market signals, and the three financing options (sell first, subject-to-sale, bridging loan) with worked examples.",
   slug: "sell-first-or-buy-first",

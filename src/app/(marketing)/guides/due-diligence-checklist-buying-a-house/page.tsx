@@ -19,7 +19,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Due Diligence Checklist for Buying a House in Australia (2026)",
+  title: "Due Diligence Checklist for Buying a House in Australia (2027)",
   description:
     "Every check, document, and red flag to investigate before you sign a contract on an Australian residential property. Use as a pre-offer and pre-settlement checklist.",
   slug: "due-diligence-checklist-buying-a-house",

@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Renter's Rights in Queensland: Complete Guide (2026)",
+  title: "Renter's Rights in Queensland: Complete Guide (2027)",
   description:
     "QLD tenant rights: bond, rent increases, repairs, entry, pet rules, and grounds-based evictions (no-grounds notices ended in October 2022). Includes RTA and QCAT dispute info.",
   slug: "renters-rights-qld",

@@ -15,7 +15,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Cooling-Off Period by State: How Long You Have to Pull Out (Australia 2026)",
+  title: "Cooling-Off Period by State: How Long You Have to Pull Out (Australia 2027)",
   description:
     "Cooling-off periods on Australian property purchases vary by state, from 0 days at auction in Tasmania to 5 days in NSW. Full state-by-state table, how to waive, and how to use it well.",
   slug: "cooling-off-period-by-state-australia",

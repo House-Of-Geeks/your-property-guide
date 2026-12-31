@@ -14,7 +14,7 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "House vs Apartment Investment in Australia: Which Builds More Wealth? (2026)",
+  title: "House vs Apartment Investment in Australia: Which Builds More Wealth? (2027)",
   description:
     "Houses vs apartments as investments in Australia: capital growth, rental yield, holding costs, and liquidity compared. Worked examples and the case for each.",
   slug: "house-vs-apartment-investment-australia",
