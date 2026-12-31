@@ -10,7 +10,8 @@ import { FEE_SOURCES, STATE_FEES, formatPct, formatPctRange, formatWeeksOfRent, 
  * table sits in a <details> (in the HTML, closed on a phone-length page).
  * The owner's action, the selling guide, is in the page header. (The rental
  * appraisal request is gone: no property manager is contracted to take it.
- * RentalAppraisalForm stays for if one is.) Copy that follows an expression
+ * RentalAppraisalForm is on the fee guide and calculator instead, behind
+ * RENTAL_APPRAISAL_ENABLED.) Copy that follows an expression
  * is written as a string so the Turbopack build keeps its leading space.
  */
 export function RentalMarketLandlordSections({ suburb, landlord }: { suburb: Suburb; landlord: LandlordModel }) {

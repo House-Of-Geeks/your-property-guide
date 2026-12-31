@@ -9,12 +9,24 @@ import { AddressAutocomplete } from "@/components/forms/AddressAutocomplete";
 import { PROPERTY_TYPES } from "@/lib/constants";
 import { MANAGER_TIMEFRAMES, type ManagerTimeframe } from "@/lib/rental-landlord";
 
-interface Props {
+interface SuburbProps {
   suburbName: string;
   suburbSlug: string;
   state: string;
   postcode: string;
+  source?: never;
 }
+
+/** On a page that isn't about one suburb: the suburb comes from the address. */
+interface GeneralProps {
+  source: string;
+  suburbName?: undefined;
+  suburbSlug?: undefined;
+  state?: undefined;
+  postcode?: undefined;
+}
+
+type Props = SuburbProps | GeneralProps;
 
 // Dwelling types a landlord lets; land and acreage are sold, not managed.
 const DWELLING_TYPES = PROPERTY_TYPES.filter((t) => t.value !== "land" && t.value !== "acreage");
@@ -34,8 +46,11 @@ const chipClass = (active: boolean) =>
  * Google-selected address in another suburb we hold overrides it, as the
  * sale-appraisal CTA does. Thanks in place: the /appraisal/thanks page is
  * written for sellers.
+ *
+ * With `source` instead of a suburb it works on the fee guide and calculator.
  */
-export function RentalAppraisalForm({ suburbName, suburbSlug, state, postcode }: Props) {
+export function RentalAppraisalForm({ suburbName, suburbSlug, state, postcode, source }: Props) {
+  const leadSource = source ?? `suburb-page-${suburbSlug}-rental-appraisal`;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -57,7 +72,7 @@ export function RentalAppraisalForm({ suburbName, suburbSlug, state, postcode }:
     setHasStarted(true);
     clarityEvent("form_start");
     clarityTag("form_name", "rental-appraisal");
-    clarityTag("form_suburb", suburbSlug);
+    if (suburbSlug) clarityTag("form_suburb", suburbSlug);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -90,14 +105,15 @@ export function RentalAppraisalForm({ suburbName, suburbSlug, state, postcode }:
           tenanted: tenanted ?? undefined,
           managerTimeframe: timeframe ?? undefined,
           website,
-          source: `suburb-page-${suburbSlug}-rental-appraisal`,
+          source: leadSource,
         }),
       });
       if (!res.ok) throw new Error("Failed");
       clarityEvent("request_quote");
       clarityEvent("lead_conversion");
       clarityTag("conversion_flow", "rental-appraisal");
-      clarityTag("appraisal_suburb", suburbSlug);
+      const leadSuburb = addressSuburbSlug ?? suburbSlug;
+      if (leadSuburb) clarityTag("appraisal_suburb", leadSuburb);
       if (timeframe) clarityTag("rental_appraisal_timeframe", timeframe);
       setDone(firstName);
     } catch {
@@ -110,12 +126,12 @@ export function RentalAppraisalForm({ suburbName, suburbSlug, state, postcode }:
     return (
       <div className="rounded-2xl border border-cta/30 bg-surface-raised p-6 sm:p-8 shadow-card" role="status">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 rounded-[4px] bg-cta text-ink grid place-items-center"><CheckCircle className="w-5 h-5" /></div>
+          <div className="w-9 h-9 rounded-[4px] bg-cta text-cta-ink grid place-items-center"><CheckCircle className="w-5 h-5" /></div>
           <p className="text-[13px] text-ink-subtle font-medium">Request received</p>
         </div>
         <h3 className="font-display text-2xl text-ink leading-tight mb-2">Your rental appraisal request is in, {done}</h3>
         <p className="font-sans text-sm text-ink-muted leading-relaxed max-w-md">
-          {`Look for a confirmation in your inbox in the next few minutes. A property manager who works in ${suburbName} will call within one business day to arrange the appraisal.`}
+          {`Look for a confirmation in your inbox in the next few minutes. A property manager who works in ${suburbName ?? "your area"} will call within one business day to arrange the appraisal.`}
         </p>
       </div>
     );
@@ -125,16 +141,16 @@ export function RentalAppraisalForm({ suburbName, suburbSlug, state, postcode }:
     <div className="rounded-2xl overflow-hidden border border-cta/30 shadow-card">
       <div className="bg-ink band-glow px-6 sm:px-8 py-6 sm:py-7 text-white">
         <div className="flex items-center gap-3 mb-2">
-          <div className="flex-shrink-0 w-9 h-9 rounded-[4px] bg-cta text-ink grid place-items-center">
+          <div className="flex-shrink-0 w-9 h-9 rounded-[4px] bg-cta text-cta-ink grid place-items-center">
             <KeyRound className="w-4.5 h-4.5" />
           </div>
-          <p className="text-[13px] text-white/78 font-medium">Free rental appraisal in {suburbName}</p>
+          <p className="text-[13px] text-white/78 font-medium">{suburbName ? `Free rental appraisal in ${suburbName}` : "Free rental appraisal"}</p>
         </div>
         <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight tracking-tight mb-2">
-          What should your {suburbName} property rent for?
+          {suburbName ? `What should your ${suburbName} property rent for?` : "What should your property rent for?"}
         </h3>
         <p className="text-sm text-white/75 leading-relaxed max-w-md">
-          {`A property manager who lets homes in ${suburbName} will give you a rent figure from recent comparable lettings, and their fee schedule if you want it. Free, no obligation to appoint them.`}
+          {`A property manager who lets homes in ${suburbName ?? "your area"} will give you a rent figure from recent comparable lettings, and their fee schedule if you want it. Free, no obligation to appoint them.`}
         </p>
       </div>
 
@@ -177,16 +193,16 @@ export function RentalAppraisalForm({ suburbName, suburbSlug, state, postcode }:
         <AddressAutocomplete
           id="rental-appraisal-address"
           label={<>Street address of the property</>}
-          placeholder={`e.g. 15 Smith Street, ${suburbName}`}
+          placeholder={suburbName ? `e.g. 15 Smith Street, ${suburbName}` : "Street address, with the suburb"}
           required
           value={address}
           onChange={(v) => { setAddress(v); setAddressSuburbSlug(null); }}
           onSelect={({ suburb }) => setAddressSuburbSlug(suburb?.slug ?? null)}
         />
-        <p className="text-xs text-ink-muted">
+        {suburbName && <p className="text-xs text-ink-muted">
           Suburb: <span className="text-ink">{`${suburbName}, ${state} ${postcode}`}</span>
           <span className="text-ink-subtle">{" (from this page; pick the address above if the property is next door)"}</span>
-        </p>
+        </p>}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -236,7 +252,7 @@ export function RentalAppraisalForm({ suburbName, suburbSlug, state, postcode }:
         <button
           type="submit"
           disabled={loading}
-          className="group press w-full inline-flex items-center justify-center gap-2 rounded-lg bg-cta hover:bg-cta-hover text-ink font-semibold px-5 py-3 text-sm transition-colors active:translate-y-px disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          className="group press w-full inline-flex items-center justify-center gap-2 rounded-lg bg-cta hover:bg-cta-hover text-cta-ink font-semibold px-5 py-3 text-sm transition-colors active:translate-y-px disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
         >
           {loading ? (
             <><Loader2 className="w-4 h-4 animate-spin" />Sending</>
