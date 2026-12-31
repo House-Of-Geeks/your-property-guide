@@ -43,9 +43,9 @@ import { EXAMPLE_BANK_RATE, computeFhss, defaultFhssInput } from "@/lib/fhss-cal
 import { INCOME_TAX_SOURCE, MEDICARE_LEVY_PCT } from "@/lib/utils/income-tax";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "First Home Super Saver Scheme (FHSS) 2027: Limits, Tax and How to Withdraw",
+  title: "First Home Super Saver Scheme (FHSS) 2026: Limits, Tax and How to Withdraw",
   description:
-    "How the FHSS scheme works in 2027: $15,000 a year and $50,000 in total, 85% of before-tax contributions, deemed earnings, the 30% tax offset, the timing rules since September 2024, and whether it beats saving in a bank.",
+    "How the FHSS scheme works in 2026: $15,000 a year and $50,000 in total, 85% of before-tax contributions, deemed earnings, the 30% tax offset, the timing rules since September 2024, and whether it beats saving in a bank.",
   slug: "first-home-super-saver-scheme",
   publishedAt: "2026-06-14",
   updatedAt: "2026-10-07",

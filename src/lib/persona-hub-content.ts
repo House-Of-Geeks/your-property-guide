@@ -102,7 +102,7 @@ const FIRST_HOME: PersonaHubContent = {
         "Most lenders accept a 5% deposit if you qualify for the First Home Guarantee (FHBG), which waives Lenders Mortgage Insurance. Without the FHBG, plan for 20% to avoid LMI, or 5-10% plus LMI of roughly 2-4% of the loan amount. You'll also need 2-5% on top for stamp duty, conveyancing and inspection costs.",
     },
     {
-      question: "What is the First Home Owner Grant in 2027?",
+      question: "What is the First Home Owner Grant in 2026?",
       answer:
         `The FHOG is administered by each state and territory, for new homes only. NSW: ${currentGrant("NSW").summary}. VIC: ${currentGrant("VIC").summary}. QLD: ${currentGrant("QLD").summary}. WA: ${currentGrant("WA").summary}. SA: ${currentGrant("SA").summary.replace(/^Up/, "up")}. TAS: ${currentGrant("TAS").summary}. NT: the HomeGrown Territory Grant, ${currentGrant("NT").summary}. The ACT has no grant.`,
     },
@@ -339,15 +339,15 @@ const UPGRADING: PersonaHubContent = {
 // (480/mo).  Lower volume but consistent commercial intent.
 
 const RENOVATING: PersonaHubContent = {
-  metaTitle: "Renovating a House in Australia 2027: Costs, Finance, Builders, ROI",
+  metaTitle: "Renovating a House in Australia 2026: Costs, Finance, Builders, ROI",
   metaDescription:
-    "Current 2027 renovation cost ranges, how to finance the work, how to choose a builder, and which jobs actually add resale value. Plain English, no sign-up.",
+    "Current 2026 renovation cost ranges, how to finance the work, how to choose a builder, and which jobs actually add resale value. Plain English, no sign-up.",
   deepDive: {
-    eyebrow: "Renovating in Australia, in 2027",
+    eyebrow: "Renovating in Australia, in 2026",
     heading: "Cost ranges, finance, and *return on renovation*.",
     paragraphs: [
       "Renovation costs in Australia have moved hard since 2023. Materials are up 15-25% on pre-COVID baselines and trade labour rates are up 20-40% in capital cities. Budgeting a kitchen at 2019 prices is how owners blow budgets before the first wall comes down. This hub gives current-market cost ranges, finance paths, builder selection and return-on-renovation guidance in one place.",
-      "Indicative 2027 cost ranges: a budget kitchen renovation (cabinets, benchtop, basic appliances) lands around $15,000-$25,000; mid-range $25,000-$50,000; high-end (custom cabinetry, stone benchtops, premium appliances) $50,000-$120,000. A bathroom renovation is $15,000-$35,000 mid-range, $35,000-$80,000 high-end. A double-storey extension runs $250,000-$500,000+ depending on size, complexity and finishes. A full house renovation is usually $3,000-$5,000 per square metre.",
+      "Indicative 2026 cost ranges: a budget kitchen renovation (cabinets, benchtop, basic appliances) lands around $15,000-$25,000; mid-range $25,000-$50,000; high-end (custom cabinetry, stone benchtops, premium appliances) $50,000-$120,000. A bathroom renovation is $15,000-$35,000 mid-range, $35,000-$80,000 high-end. A double-storey extension runs $250,000-$500,000+ depending on size, complexity and finishes. A full house renovation is usually $3,000-$5,000 per square metre.",
       "Financing a renovation is usually one of three paths: redraw or refinance against existing equity (cheapest, most flexible), a construction loan (released in stages against builder invoices, used for major work), or a personal loan (fastest, most expensive). The cleanest path for a $50k+ renovation is usually a refinance that pulls cash out of existing equity into an offset account, so interest only accrues on what you actually spend.",
       "Choosing a builder is the variable most owners underestimate. Get three quotes for any job over $20,000, on a like-for-like scope. Ask for builder licence numbers (and verify them with the state authority), public liability insurance, home warranty insurance (for jobs over the state threshold), and references for completed work in the last 12 months that you can call. The cheapest quote is rarely the cheapest job by the time it's done.",
       "Return on renovation varies sharply by job. Kitchens and bathrooms typically return 60-90% of cost at sale. A second bathroom in a 3-bedroom house often returns 100%+. Cosmetic refreshes (paint, flooring, landscaping) return 200-400% on dollars spent. Extensions and pools rarely return their cost — they're lifestyle decisions, not investments. The 'always-skip' for resale: high-end appliances, custom cabinetry, premium finishes that future buyers may not value.",

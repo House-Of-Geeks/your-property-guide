@@ -9,7 +9,7 @@ import { guideOgImages } from "@/lib/og/helpers";
 // src/lib/data/help-to-buy.ts (the scheme) and src/lib/data/help-to-buy-states.ts
 // (this state's grants, duty and scheme), rendered by HelpToBuyStateGuide.
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Help to Buy Scheme QLD (2027): Price Caps, Eligibility and the $30,000 Grant",
+  title: "Help to Buy Scheme QLD (2026): Price Caps, Eligibility and the $30,000 Grant",
   description:
     "Help to Buy in Queensland for 2026–27: the $1 million and $700,000 price caps, income limits, the $30,000 First Home Owner Grant and no duty on new homes, how Queensland treats the government's share, and Boost to Buy.",
   slug: "help-to-buy-scheme-qld",

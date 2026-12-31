@@ -136,7 +136,7 @@ export default async function PrintGuidePage({
               as to its accuracy or completeness, and no liability is accepted for any loss arising from reliance on it.
             </div>
             <div className="mt-8 text-[12px] text-ink-muted">
-              © Profit Geeks {CURRENT_YEAR}. All rights reserved. yourpropertyguide.com.au · {book.title} · 2027 edition
+              © Profit Geeks {CURRENT_YEAR}. All rights reserved. yourpropertyguide.com.au · {book.title} · 2026 edition
             </div>
           </section>
         </div>

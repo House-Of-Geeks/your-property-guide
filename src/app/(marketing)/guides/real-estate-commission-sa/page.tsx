@@ -21,8 +21,8 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { COMMISSION_PAA_FAQ } from "@/lib/data/commission-faqs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Real Estate Commission SA 2027: Adelaide Rates, Fees & Calculator",
-  h1: "Real Estate Commission SA 2027: Adelaide & SA Rates, Fees & Calculator",
+  title: "Real Estate Commission SA 2026: Adelaide Rates, Fees & Calculator",
+  h1: "Real Estate Commission SA 2026: Adelaide & SA Rates, Fees & Calculator",
   description:
     "What real estate agents charge in Adelaide and across South Australia: the typical commission range, a calculator preset to the SA rate, worked dollar examples by sale price, how fees are structured, GST, and how to negotiate.",
   slug: "real-estate-commission-sa",

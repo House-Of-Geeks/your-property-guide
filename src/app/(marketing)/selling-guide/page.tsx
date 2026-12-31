@@ -15,7 +15,7 @@ import { GuideIntroNote } from "@/components/guide-book/GuideIntroNote";
 import { GuidePitch as Pitch } from "@/components/guide-book/GuidePitch";
 import { GUIDE_BOOKS, subtitleLine } from "@/lib/guide-books";
 
-const META_TITLE = "Selling a home: a free guide to selling property in Australia (2027)";
+const META_TITLE = "Selling a home: a free guide to selling property in Australia (2026)";
 const META_DESCRIPTION =
   "A free 10-chapter guide to selling your home in Australia: price evidence, costs by state, what to prepare, choosing an agent, offers and settlement. Read online or download the PDF.";
 
@@ -98,7 +98,7 @@ export default function SellingGuidePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "DigitalDocument",
-          name: `${GUIDE_BOOKS.selling.title} (2027 edition)`,
+          name: `${GUIDE_BOOKS.selling.title} (2026 edition)`,
           description: META_DESCRIPTION,
           url: `${SITE_URL}/selling-guide`,
           image: `${SITE_URL}${GUIDE_BOOKS.selling.cover}`,
@@ -157,7 +157,7 @@ export default function SellingGuidePage() {
           }
         >
           <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.1em] text-primary sm:mb-5">
-            Free guide · 2027 edition
+            Free guide · 2026 edition
           </p>
           <HeroTitle>
             {`${GUIDE_BOOKS.selling.name}.`}

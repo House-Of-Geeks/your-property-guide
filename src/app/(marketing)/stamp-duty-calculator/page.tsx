@@ -23,7 +23,7 @@ const FRONTMATTER: CalculatorPageFrontmatter = {
 
 // Stamp duty is a 74k/mo AU query — the highest-volume calculator query
 // on the site. Title leans into year + state coverage to win the snippet.
-const META_TITLE = "Stamp Duty Calculator 2027: All Australian States";
+const META_TITLE = "Stamp Duty Calculator 2026: All Australian States";
 const META_DESCRIPTION = "Free stamp duty calculator for all eight Australian states and territories, with first home buyer concessions and foreign buyer surcharges. Rates checked 30 Sep 2026.";
 
 export const metadata: Metadata = {

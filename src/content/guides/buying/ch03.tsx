@@ -7,7 +7,7 @@ export const chapter: Chapter = {
   number: 3,
   step: "Check the schemes",
   standfirst:
-    "The support on offer in 2027 is the most generous in a generation, and the most confusing. Here is the federal layer, the state layer and who qualifies for what.",
+    "The support on offer in 2026 is the most generous in a generation, and the most confusing. Here is the federal layer, the state layer and who qualifies for what.",
   callout:
     "Selling agents know which homes sit just under a first home buyer price cap, and that those homes draw buyers using the schemes. Pricing and marketing a home with that audience in mind is a sensible way to reach the most likely buyers. Check your caps and concessions before you inspect, so you know which homes they cover and what they’re worth to you.",
   checklist: [

@@ -14,7 +14,7 @@ const CORNERSTONE = [
   { title: "How to sell a house in Australia",  href: "/guides/how-to-sell-a-house-australia",      minutes: 14, audience: "Seller" },
   { title: "Rentvesting, step by step", href: "/guides/rentvesting-australia",              minutes: 12, audience: "Investor" },
   { title: "Negative gearing, explained",       href: "/guides/negative-gearing-australia",         minutes: 10, audience: "Investor" },
-  { title: "Renovation costs in 2027",          href: "/guides/renovation-cost-australia-2026",     minutes: 13, audience: "Renovator" },
+  { title: "Renovation costs in 2026",          href: "/guides/renovation-cost-australia-2026",     minutes: 13, audience: "Renovator" },
 ] as const;
 
 export async function LatestGuides() {

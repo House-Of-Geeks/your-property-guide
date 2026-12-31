@@ -242,7 +242,7 @@ export default function GrannyFlatGuideQLDPage() {
       <p>
         Even after management costs and rates, that&rsquo;s a strong
         return. The strong QLD rental market continues to support granny flat
-        investment in 2027.
+        investment in 2026.
       </p>
 
       <h2 id="gold-coast">Gold Coast and Sunshine Coast</h2>

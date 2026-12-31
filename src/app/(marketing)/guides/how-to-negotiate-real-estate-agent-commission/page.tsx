@@ -189,7 +189,7 @@ export default function HowToNegotiateRealEstateAgentCommissionPage() {
         number in the agreement.
       </p>
 
-      <h2 id="average-commission">Average commission by state (2027)</h2>
+      <h2 id="average-commission">Average commission by state (2026)</h2>
       <p>
         Rates track property values and competition. Where prices are high
         and agents are plentiful, percentages compress; in regional markets

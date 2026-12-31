@@ -35,7 +35,7 @@ import {
 import { CONVEYANCING_FAQS, NSW_EXAMPLE_PRICE } from "@/lib/data/conveyancing-faqs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Conveyancing Fees in Australia (2027): Costs in NSW, VIC, QLD and Every State",
+  title: "Conveyancing Fees in Australia (2026): Costs in NSW, VIC, QLD and Every State",
   description:
     "What conveyancing costs to buy or sell in NSW, Victoria, Queensland and every other state: professional fees, searches, PEXA and registry fees from the 2026/27 schedules, a cost estimator, and when to use a solicitor.",
   slug: "conveyancing-guide",
@@ -51,7 +51,7 @@ const FRONTMATTER: GuideFrontmatter = {
 // " | Your Property Guide", and 60 characters before that suffix is the SERP
 // budget (tests/seo/titles.test.ts). The long form stays the H1 and the
 // Article headline, which read FRONTMATTER.title.
-const SEO_TITLE = "Conveyancing Fees 2027: Costs in NSW, VIC, QLD & Every State";
+const SEO_TITLE = "Conveyancing Fees 2026: Costs in NSW, VIC, QLD & Every State";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,

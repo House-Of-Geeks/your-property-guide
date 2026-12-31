@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: ComparePageProps): Promise<Me
   // Title: front-load the suburb names (what people search) and the
   // year for freshness. Root layout template appends the brand, so we
   // don't suffix it here (avoids the "| YPG | YPG" duplication).
-  const title = `${suburbA.name} vs ${suburbB.name}: Property Prices, Schools & Market Data 2027`;
+  const title = `${suburbA.name} vs ${suburbB.name}: Property Prices, Schools & Market Data 2026`;
   // Description built from the actual data, so each pair's description
   // is unique and informative — much better than a static template.
   const description = buildCompareMetaDescription(suburbA, suburbB);

@@ -9,7 +9,7 @@ import { guideOgImages } from "@/lib/og/helpers";
 // src/lib/data/help-to-buy.ts (the scheme) and src/lib/data/help-to-buy-states.ts
 // (this state's grants, duty and scheme), rendered by HelpToBuyStateGuide.
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Help to Buy Scheme WA (2027): Price Caps, Eligibility and Keystart",
+  title: "Help to Buy Scheme WA (2026): Price Caps, Eligibility and Keystart",
   description:
     "Help to Buy in Western Australia for 2026–27: the $850,000 and $600,000 price caps, income limits, the $10,000 grant and first home owner duty rate, how RevenueWA treats the government's share, and Keystart.",
   slug: "help-to-buy-scheme-wa",

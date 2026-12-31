@@ -9,7 +9,7 @@ import { guideOgImages } from "@/lib/og/helpers";
 // src/lib/data/help-to-buy.ts (the scheme) and src/lib/data/help-to-buy-states.ts
 // (this state's grants, duty and scheme), rendered by HelpToBuyStateGuide.
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Help to Buy Scheme Victoria (2027): Price Caps, Eligibility and Stamp Duty",
+  title: "Help to Buy Scheme Victoria (2026): Price Caps, Eligibility and Stamp Duty",
   description:
     "Help to Buy in Victoria for 2026–27: the $950,000 and $650,000 price caps, income limits, no duty to $600,000 on the full price, the $10,000 grant, and what replaced the Victorian Homebuyer Fund.",
   slug: "help-to-buy-scheme-victoria",

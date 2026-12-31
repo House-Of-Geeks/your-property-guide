@@ -133,7 +133,7 @@ export default function CoolingOffPeriodByStateGuide() {
         the window closes, the contract is unconditionally binding.
       </p>
 
-      <h2 id="by-state">Cooling-off by state (2027)</h2>
+      <h2 id="by-state">Cooling-off by state (2026)</h2>
 
       <h3>New South Wales</h3>
       <p>

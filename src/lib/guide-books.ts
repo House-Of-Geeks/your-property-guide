@@ -59,7 +59,7 @@ export const SELLING_CHAPTERS: readonly GuideChapter[] = [
 export const BUYING_CHAPTERS: readonly GuideChapter[] = [
   { slug: "which-buyer-are-you", title: "Where you’re starting from", sub: "First home, next home, investing or downsizing: what changes for each" },
   { slug: "what-you-can-spend", title: "Working out your budget", sub: "Borrowing power, the lender’s buffer, deposits, LMI and the upfront costs" },
-  { slug: "schemes-by-state", title: "Schemes and concessions by state", sub: "2027 settings: the 5% Deposit Scheme, Help to Buy, grants and duty concessions" },
+  { slug: "schemes-by-state", title: "Schemes and concessions by state", sub: "2026 settings: the 5% Deposit Scheme, Help to Buy, grants and duty concessions" },
   { slug: "finding-the-right-suburb", title: "Choosing an area", sub: "The data that helps, school catchments and what to weigh up" },
   { slug: "inspecting-property", title: "Inspecting a property", sub: "A consistent method, building and pest, strata, and when to walk away" },
   { slug: "how-the-selling-side-plays-you", title: "How homes are marketed and sold", sub: "Price guides, open homes, auctions and off-market sales, and how to respond" },

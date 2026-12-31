@@ -15,9 +15,9 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Fixed vs variable rate home loans: which is better in 2027?",
+  title: "Fixed vs variable rate home loans: which is better in 2026?",
   description:
-    "Pros and cons of fixed and variable rate home loans in Australia. Split loans explained, break costs that surprise borrowers, the RBA rate context for 2027, and the questions to ask before fixing.",
+    "Pros and cons of fixed and variable rate home loans in Australia. Split loans explained, break costs that surprise borrowers, the RBA rate context for 2026, and the questions to ask before fixing.",
   slug: "fixed-vs-variable-rate-guide",
   publishedAt: "2026-04-01",
   updatedAt: "2026-11-10",
@@ -62,7 +62,7 @@ const TOC: GuideTOCEntry[] = [
   { id: "pros-cons-fixed",     label: "Pros and cons of fixed" },
   { id: "pros-cons-variable",  label: "Pros and cons of variable" },
   { id: "split-loans",         label: "Split loans: best of both?" },
-  { id: "rba-context",         label: "The RBA rate environment in 2027" },
+  { id: "rba-context",         label: "The RBA rate environment in 2026" },
   { id: "break-costs",         label: "Break costs: the hidden danger" },
   { id: "questions",           label: "Questions to ask before fixing" },
 ];
@@ -239,7 +239,7 @@ export default function FixedVsVariableRateGuidePage() {
         savings levels, income certainty, and financial strategy.
       </p>
 
-      <h2 id="rba-context">The RBA rate environment in 2027</h2>
+      <h2 id="rba-context">The RBA rate environment in 2026</h2>
       <p>
         The choice between fixed and variable rates is heavily influenced by
         the current and expected RBA rate environment. General principles:

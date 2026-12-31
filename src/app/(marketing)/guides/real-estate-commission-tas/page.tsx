@@ -21,8 +21,8 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { COMMISSION_PAA_FAQ } from "@/lib/data/commission-faqs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Real Estate Commission TAS 2027: Hobart Rates, Fees & Calculator",
-  h1: "Real Estate Commission TAS 2027: Hobart & TAS Rates, Fees & Calculator",
+  title: "Real Estate Commission TAS 2026: Hobart Rates, Fees & Calculator",
+  h1: "Real Estate Commission TAS 2026: Hobart & TAS Rates, Fees & Calculator",
   description:
     "What real estate agents charge in Hobart and across Tasmania: the typical commission range, the most common rate, a calculator preset to the TAS rate, worked dollar examples on a TAS sale, how commission is structured, whether it includes GST, and how to negotiate.",
   slug: "real-estate-commission-tas",

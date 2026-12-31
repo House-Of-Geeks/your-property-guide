@@ -41,7 +41,7 @@ import {
 import { EXAMPLE_LOAN_RATE, computeHelpToBuy, defaultHtbInput } from "@/lib/help-to-buy-calc";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Help to Buy Scheme Australia: How the Shared Equity Scheme Works (2027)",
+  title: "Help to Buy Scheme Australia: How the Shared Equity Scheme Works (2026)",
   description:
     "The federal Help to Buy scheme for 2026–27: income limits ($103,000 single, $165,000 joint), price caps by state, the 2% deposit, the government's 30% or 40% share, participating lenders, what happens when you sell, and how it compares with the 5% Deposit Scheme.",
   slug: "help-to-buy-scheme-australia",

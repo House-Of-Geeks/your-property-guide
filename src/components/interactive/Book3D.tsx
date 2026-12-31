@@ -78,7 +78,7 @@ export function Book3D({ guide, width, open = false, highlight = null, tilt = tr
           </div>
           <div className="book3d__cover-inside">
             <span>Your Property Guide</span>
-            <span>2027 edition</span>
+            <span>2026 edition</span>
           </div>
         </div>
       </div>

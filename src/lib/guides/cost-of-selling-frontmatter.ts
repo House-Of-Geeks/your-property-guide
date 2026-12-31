@@ -14,7 +14,7 @@ export function costOfSellingFrontmatter(state: StateCode): GuideFrontmatter {
   const g = COST_OF_SELLING_STATE[state];
   const t = sellingCostTable(state);
   return {
-    title: `Cost of Selling a House in ${t.stateName} (2027): Commission, Fees and Calculator`,
+    title: `Cost of Selling a House in ${t.stateName} (2026): Commission, Fees and Calculator`,
     description: `Every cost of selling a house in ${t.stateName}: commission of ${t.commission.low}% to ${t.commission.high}%, marketing, conveyancing, the ${lowerFirst(t.documents.label)}, tax, and what is different in ${t.stateName}. Worked at ${money(t.price)}, with a calculator.`,
     slug: g.slug,
     publishedAt: COST_OF_SELLING_AS_OF,

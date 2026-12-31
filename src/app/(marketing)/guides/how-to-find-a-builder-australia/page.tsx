@@ -115,7 +115,7 @@ const FAQS: FaqItem[] = [
 ];
 
 const RELATED: RelatedGuide[] = [
-  { title: "Renovation Cost in Australia 2027",     href: "/guides/renovation-cost-australia-2026",   description: "Real-world renovation costs by type: kitchens, bathrooms, full renos, extensions." },
+  { title: "Renovation Cost in Australia 2026",     href: "/guides/renovation-cost-australia-2026",   description: "Real-world renovation costs by type: kitchens, bathrooms, full renos, extensions." },
   { title: "Fixed vs Variable Rate Loans",           href: "/guides/fixed-vs-variable-rate-guide",     description: "The fixed-vs-variable framing applies to building contracts too." },
   { title: "Granny Flat Guides by State",            href: "/guides/granny-flat-guide-nsw",            description: "Builder considerations specific to granny flat / secondary dwelling work." },
   { title: "How to Choose a Mortgage Broker",        href: "/guides/how-to-choose-a-mortgage-broker",  description: "Renovation/construction finance needs a broker who specialises in it." },

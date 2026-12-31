@@ -18,9 +18,9 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Home Staging Costs in Australia (2027): What Property Styling Really Costs",
+  title: "Home Staging Costs in Australia (2026): What Property Styling Really Costs",
   description:
-    "What home staging costs in Australia in 2027: full styling prices by city, partial and virtual staging, the six-week hire terms to watch, what the ROI claims are really worth, DIY staging on a budget, and when to skip staging entirely.",
+    "What home staging costs in Australia in 2026: full styling prices by city, partial and virtual staging, the six-week hire terms to watch, what the ROI claims are really worth, DIY staging on a budget, and when to skip staging entirely.",
   slug: "home-staging-cost-australia",
   publishedAt: "2026-07-03",
   updatedAt: "2026-07-03",
@@ -164,7 +164,7 @@ export default function HomeStagingCostAustraliaPage() {
 
       <KeyFigure
         value="$2,000–$8,000"
-        label="Typical cost to fully stage a vacant capital-city home in 2027, including furniture hire, install and pack-down for 4 to 6 weeks."
+        label="Typical cost to fully stage a vacant capital-city home in 2026, including furniture hire, install and pack-down for 4 to 6 weeks."
         context="Published styling company pricing; large Sydney homes exceed $10,000"
       />
 

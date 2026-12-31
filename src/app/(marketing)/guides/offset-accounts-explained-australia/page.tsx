@@ -256,7 +256,7 @@ export default function OffsetAccountsExplainedPage() {
 
       <h2 id="vs-savings">Offset vs a high-interest savings account</h2>
       <p>
-        High-interest savings accounts (HISAs) in 2027 typically offer
+        High-interest savings accounts (HISAs) in 2026 typically offer
         4 to 4.75 per cent on balances up to $250,000, conditional on
         monthly deposit and withdrawal rules. Sounds competitive with
         a 6.5 per cent loan saving. It isn&rsquo;t, once you tax it.

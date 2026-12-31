@@ -17,7 +17,7 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { HG_MIN_DEPOSIT_PCT } from "@/lib/data/home-guarantee";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Lenders Mortgage Insurance: What it costs and how to avoid it (2027)",
+  title: "Lenders Mortgage Insurance: What it costs and how to avoid it (2026)",
   description:
     "Complete guide to LMI in Australia. What it is (and isn't), when it applies, what it costs, who provides it (Helia, Arch), how to capitalise it into your loan, and four ways to avoid it.",
   slug: "lenders-mortgage-insurance-guide",

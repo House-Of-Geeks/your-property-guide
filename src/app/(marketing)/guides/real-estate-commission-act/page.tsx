@@ -21,8 +21,8 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { COMMISSION_PAA_FAQ } from "@/lib/data/commission-faqs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Real Estate Commission ACT 2027: Canberra Rates, Fees & Calculator",
-  h1: "Real Estate Commission ACT 2027: Canberra & ACT Rates, Fees & Calculator",
+  title: "Real Estate Commission ACT 2026: Canberra Rates, Fees & Calculator",
+  h1: "Real Estate Commission ACT 2026: Canberra & ACT Rates, Fees & Calculator",
   description:
     "What real estate agents charge in Canberra and the ACT: typical commission of 1.8% to 2.25% (2.1% is most common), a calculator preset to the ACT rate, how it's structured, whether it includes GST, worked dollar examples by sale price, and how to negotiate.",
   slug: "real-estate-commission-act",

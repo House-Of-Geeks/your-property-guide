@@ -29,7 +29,7 @@ import {
 } from "@/lib/data/inspection-costs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Building and Pest Inspection Cost in Australia (2027): Prices by City and Property Type",
+  title: "Building and Pest Inspection Cost in Australia (2026): Prices by City and Property Type",
   description:
     "What a building and pest inspection costs in Sydney, Melbourne, Brisbane, Perth, Adelaide, Hobart, Canberra and Darwin, by unit, house and large property, combined or separate, from inspectors' own price lists, plus who pays and what the report covers.",
   slug: "building-pest-inspection",
@@ -45,7 +45,7 @@ const FRONTMATTER: GuideFrontmatter = {
 // " | Your Property Guide", and 60 characters before that suffix is the SERP
 // budget (tests/seo/titles.test.ts). The long form stays the H1 and the
 // Article headline, which read FRONTMATTER.title.
-const SEO_TITLE = "Building and Pest Inspection Cost 2027: Prices by City";
+const SEO_TITLE = "Building and Pest Inspection Cost 2026: Prices by City";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,

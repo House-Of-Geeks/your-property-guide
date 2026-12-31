@@ -94,7 +94,7 @@ export default function CommissionCalculatorPage() {
             to your suburb, your property, and how well you negotiate.
           </p>
 
-          <h3>Typical commission rates by state (2027)</h3>
+          <h3>Typical commission rates by state (2026)</h3>
           <p>
             Rates vary more by location than by anything else. Competitive
             metro markets run cheaper than regional ones because more agents

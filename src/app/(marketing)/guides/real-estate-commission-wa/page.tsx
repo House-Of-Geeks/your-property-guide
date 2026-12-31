@@ -21,8 +21,8 @@ import { guideOgImages } from "@/lib/og/helpers";
 import { COMMISSION_PAA_FAQ } from "@/lib/data/commission-faqs";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Real Estate Commission WA 2027: Perth Rates, Fees & Calculator",
-  h1: "Real Estate Commission WA 2027: Perth & WA Rates, Fees & Calculator",
+  title: "Real Estate Commission WA 2026: Perth Rates, Fees & Calculator",
+  h1: "Real Estate Commission WA 2026: Perth & WA Rates, Fees & Calculator",
   description:
     "What real estate agents charge in Perth and across Western Australia: the typical commission range, the most common rate, a calculator preset to the WA rate, worked dollar examples by sale price, GST, what's included, and how to negotiate.",
   slug: "real-estate-commission-wa",

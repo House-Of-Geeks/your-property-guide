@@ -18,9 +18,9 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Auction vs Private Treaty: Which Way Should You Sell? (2027)",
+  title: "Auction vs Private Treaty: Which Way Should You Sell? (2026)",
   description:
-    "Auction vs private treaty in Australia: how each method works end-to-end, the real cost differences, 2027 clearance-rate context, cooling-off and underquoting rules by state, and a decision framework for choosing the right method for your property.",
+    "Auction vs private treaty in Australia: how each method works end-to-end, the real cost differences, 2026 clearance-rate context, cooling-off and underquoting rules by state, and a decision framework for choosing the right method for your property.",
   slug: "auction-vs-private-treaty",
   publishedAt: "2026-07-03",
   updatedAt: "2026-10-16",
@@ -64,7 +64,7 @@ const TOC: GuideTOCEntry[] = [
   { id: "private-treaty",  label: "How private treaty works" },
   { id: "auction",         label: "How an auction campaign works" },
   { id: "costs",           label: "Cost differences" },
-  { id: "clearance-rates", label: "Clearance rates in 2027" },
+  { id: "clearance-rates", label: "Clearance rates in 2026" },
   { id: "state-culture",   label: "Auction culture by state" },
   { id: "cooling-off",     label: "Cooling-off and contract differences" },
   { id: "underquoting",    label: "Underquoting rules" },
@@ -268,7 +268,7 @@ export default function AuctionVsPrivateTreatyPage() {
         <Link href="/guides/cost-of-selling-a-house-australia">cost of selling guide</Link>.
       </p>
 
-      <h2 id="clearance-rates">Clearance rates in 2027</h2>
+      <h2 id="clearance-rates">Clearance rates in 2026</h2>
       <p>
         The auction clearance rate is the share of auctioned properties that
         actually sold, at auction, just before, or immediately after. It is the

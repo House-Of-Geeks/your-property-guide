@@ -14,9 +14,9 @@ import { SITE_URL } from "@/lib/constants";
 import { guideOgImages } from "@/lib/og/helpers";
 
 const FRONTMATTER: GuideFrontmatter = {
-  title: "Best Brisbane Suburbs for Families in 2027",
+  title: "Best Brisbane Suburbs for Families in 2026",
   description:
-    "The 10 best Brisbane suburbs for families in 2027, ranked by school quality, parks, walkability, commute time and median house price. Honest pros and cons for each.",
+    "The 10 best Brisbane suburbs for families in 2026, ranked by school quality, parks, walkability, commute time and median house price. Honest pros and cons for each.",
   slug: "best-brisbane-suburbs-for-families-2026",
   publishedAt: "2026-05-06",
   updatedAt: "2026-05-06",
@@ -67,7 +67,7 @@ const TOC: GuideTOCEntry[] = [
 
 const FAQS: FaqItem[] = [
   {
-    question: "What's the cheapest family suburb in Brisbane in 2027?",
+    question: "What's the cheapest family suburb in Brisbane in 2026?",
     answer:
       "On a per-square-metre and per-school-quality basis, outer suburbs like Springfield Lakes, Bridgeman Downs, and parts of Logan offer the most house for the money while still keeping access to a reasonable state high school. Inner-city family suburbs (Wilston, Chelmer, Kenmore) are 50% to 100% more expensive for similar block sizes.",
   },

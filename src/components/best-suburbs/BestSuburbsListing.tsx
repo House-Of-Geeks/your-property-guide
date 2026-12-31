@@ -286,7 +286,7 @@ export function BestSuburbsListing({
             {stateCommentary && (
               <>
                 <h3 className="text-xl text-ink mt-6 mb-3">
-                  {stateName} property market in 2027
+                  {stateName} property market in 2026
                 </h3>
                 <p>{stateCommentary.marketContext}</p>
               </>

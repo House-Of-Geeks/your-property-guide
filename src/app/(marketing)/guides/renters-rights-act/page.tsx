@@ -136,7 +136,7 @@ export default function RentersRightsACTPage() {
       <p className="lead">
         The ACT’s residential tenancy laws are governed by the Residential
         Tenancies Act 1997. The ACT has progressively strengthened tenant
-        protections, and as of 2027, it offers some of the strongest renter
+        protections, and as of 2026, it offers some of the strongest renter
         protections of any Australian jurisdiction.
       </p>
       <p>Key improvements in recent ACT reforms:</p>
