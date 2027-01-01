@@ -59,6 +59,8 @@ export const metadata: Metadata = {
   verification: {
     other: {
       "msvalidate.01": "91FC5FBF642A9F3DDC20E517CFAE11E9",
+      // Claims yourpropertyguide.com.au for the Pinterest account @yourpropertyguideau.
+      "p:domain_verify": "e28da9e3272c279c5df26a5a6fea900a",
     },
   },
   alternates: {
